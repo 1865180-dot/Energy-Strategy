@@ -672,7 +672,7 @@ function handoff(msg,btn,fn){show(`<section class="hand panel"><div class="small
 function turnIntro(t){
   G.t=t;G.cur=null;const yr=YEARS[t];
   const story=['中東で戦争が起き、ホルムズ海峡が封鎖。燃料の値段が上がっています。それぞれの市長は、自分の発電所で乗りきれるか？','AIのデータセンターや電気自動車で、使う電気が増えてきました。','世界の情勢は、まだまだ不安定。どんなカードが出るか…','2040年まであと少し。ここで差をつけよう！','いよいよ最終ターン。最優秀市長は誰だ！？'][t];
-  show(`<section class="intro">${t===0?svg(EPIC.strait(),'0 0 160 110','中東から日本へ向かう船が海峡で止められている地図'):''}<div><div class="small">第${t+1}ターン</div><div class="year">${yr}年</div><p class="say">${story}</p><p>市で使う電気：<b>${DEMAND[t]}</b></p>
+  show(`<section class="intro">${t===0?`<img class="pic" src="img/strait.jpg" alt="ホルムズ海峡を進む原油タンカーとLNG船" style="width:100%;border-radius:16px;display:block">`:''}<div><div class="small">第${t+1}ターン</div><div class="year">${yr}年</div><p class="say">${story}</p><p>市で使う電気：<b>${DEMAND[t]}</b></p>
    <p class="small">${t>=1?'カードをえらぶ前に、犠牲をはらって発電所を作りかえることもできます。':''}1人ずつ、4枚の伏せカードから1枚をえらびます。同じカードでも、建てた発電所によって<b style="color:#c08a00">プラス（光）</b>にも<b style="color:#6a2bb0">マイナス（闇）</b>にもなります。</p>
    <button class="go" id="bGo">${esc(G.ps[0].name)}市長からカードをえらぶ →</button></div></section>`);
   $('#bGo').onclick=()=>pick(0);
@@ -686,7 +686,7 @@ function pick(i){
   const cardH=(ev,k)=>{const rs=res[k],r=rs.rank;
     const eff=`<div class="effs"><span style="color:${rs.d.money>=0?'#0b7a43':'#c0170e'}">お金 ${sgn(rs.d.money)}億</span><span style="color:${rs.d.soc>=0?'#0b7a43':'#c0170e'}">満足度 ${sgn(rs.d.soc/2)}</span><span style="color:${rs.d.co2<=0?'#0b7a43':'#c0170e'}">CO2 ${sgn(rs.d.co2)}</span></div>`;
     return `<div class="slot"><div class="rays"></div><button class="ev" data-k="${k}" aria-label="${k+1}枚目のカードをえらぶ"><div class="face back">${EMB}<b style="font-size:26px">？</b><div class="tap">えらぶ</div></div>
-     <div class="face front"><span class="rank ${r}">${RLAB[r]}</span><div class="epic">${`<img src="img/${ev.pic==='strait'?'peace':ev.pic}.jpg" alt="">`}</div><div class="tx"><span class="tag ${ev.r?'real':''}">${ev.tag}</span><h3>${ev.t}</h3><p>${ev.x}</p>${eff}</div></div></button></div>`};
+     <div class="face front"><span class="rank ${r}">${RLAB[r]}</span><div class="epic">${`<img src="img/${ev.pic}.jpg" alt="">`}</div><div class="tx"><span class="tag ${ev.r?'real':''}">${ev.tag}</span><h3>${ev.t}</h3><p>${ev.x}</p>${eff}</div></div></button></div>`};
   const canRe=t>=1&&p.reTurn!==t;
   show(`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 style="font-size:28px;margin-bottom:4px">${mayorTag(p,i)}　運命のカードをえらべ！</h2><p class="small" style="margin:0 0 12px">4枚のうち1枚だけ。光が出るか、闇が出るか…${p.reTurn===t?'　<b>（このターンは作りかえ済み）</b>':''}</p></div>
    ${canRe?`<button id="bRe" class="rebtn">発電所を作りかえる<small>犠牲あり：建設費1.5倍・満足度−${RE_SOC}</small></button>`:''}</div>

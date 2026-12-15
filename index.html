@@ -86,13 +86,13 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;bo
     <div class="hin">
       <p class="kick">2026　→　2040</p>
       <h1><span class="t1">エネルギー戦略ゲーム</span><span class="t2">2026</span></h1>
-      <p class="tagl"><span class="hi">光</span>か、<span class="yami">闇</span>か。町の未来は、きみが決める。</p>
-      <p class="lead">2026年、中東の海で船が止まり、燃料の値段が急上昇。きみは国のエネルギー大臣として、2040年まで町に電気をとどけられるか。</p>
+      <p class="tagl"><span class="hi">光</span>か、<span class="yami">闇</span>か。最強の市長は、だれだ。</p>
+      <p class="lead">2026年、中東の海で船が止まり、燃料の値段が急上昇。班のみんなが1人ずつ市長になり、発電所を建てて2040年まで勝負する。</p>
       <div class="glass">
-        <div class="fld"><label for="team">チーム名</label><input type="text" id="team" placeholder="例：2班" maxlength="20"></div>
-        <div class="fld"><label for="code">今日のコード</label><input type="text" id="code" inputmode="numeric" placeholder="先生から（なくてもOK）" maxlength="6"></div>
-        <button id="bCode" class="ghost sm">コードを作る（先生用）</button>
-        <p class="note">同じコードの班は、同じニュースが同じ順番で起きます。</p>
+        <div class="fld"><label for="team">チーム名（班）</label><input type="text" id="team" placeholder="例：2班" maxlength="20"></div>
+        <div class="fld"><label>人数</label><div class="nrow"><button class="npick" data-n="2">2人</button><button class="npick" data-n="3">3人</button><button class="npick" data-n="4">4人</button><button class="npick" data-n="5">5人</button></div></div>
+        <div class="fld" style="grid-column:1/-1"><label>市長の名前（順番どおり）</label><div id="members" class="mrow"></div></div>
+        <p class="note">1人ずつ市長になって発電所を建て、5ターン勝負！ 総合評価がいちばん高い人が最優秀市長です。</p>
         <div class="hbtns"><button class="gold" id="bStart">ゲームスタート</button><button class="ghost" id="bHow">あそびかた</button></div>
       </div>
     </div>
@@ -101,17 +101,15 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;bo
 
 <div class="modal" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howT"><div class="panel">
   <h2 id="howT" style="font-size:26px">あそびかた</h2>
-  <div class="steps"><div><b>1</b>世界のようすを見る</div><div><b>2</b>発電所をえらんで建てる</div><div><b>3</b>ニュースカードをめくる</div><div><b>4</b>町のようすを見る</div></div>
-  <p>これを<b>5回（2026年→2040年）</b>くり返します。毎回、<b>お金が150</b>もらえます。</p>
-  <p><b>めざすのは、4つのバランス。</b>どれか1つだけ高くてもダメ。正解はひとつではありません。</p>
-  <ul>
-    <li><b>安全</b>：事故が起きたときのこわさが小さい</li>
-    <li><b>電気がとどく</b>：停電しない。外国にたよりすぎない</li>
-    <li><b>お金</b>：電気代が安い。赤字にならない</li>
-    <li><b>地球にやさしい</b>：CO2（地球温暖化の原因）が少ない</li>
-  </ul>
-  <p>ニュースが起きたら<b>「どうする？」</b>を班でえらびます。町の人の声と「町の人の気持ち」も見ながら決めよう。</p>
-  <p class="small">国の考え方「S+3E（エスプラススリーイー）」をわかりやすくしたものです。</p>
+  <div class="steps"><div><b>1</b>市の特徴カードを引いて発電所を建てる</div><div><b>2</b>4枚から運命のカードを1枚えらぶ</div><div><b>3</b>プラスかマイナスか、市のようすを見る</div><div><b>4</b>5ターン後、最優秀市長を発表</div></div>
+  <p>同じカードでも、建てた発電所しだいで<b>プラス（光のカード）</b>にも<b>マイナス（闇のカード）</b>にもなります。たとえば「ガスの取り合い」はLNG火力が多い市には闇、太陽光や風力が多い市にはふつうです。</p>
+  <ul><li><b>経済面</b>：市のお金（億円）。電気のもうけ＋税収＋ボーナスがたまる</li>
+  <li><b>環境面</b>：CO2の少なさ（S〜Dのランク）</li>
+  <li><b>社会面（市民満足度）</b>：停電しない・電気代が安い・市民が安心できる（S〜Dのランクと市民の声）</li></ul>
+  <p><b>市民満足度が高いと人口が増え</b>、低いと減ります。<b>人口が多いほど税収</b>（毎ターンの収入）がアップ。<b>環境がAランク以上</b>なら、国から環境ボーナスがもらえます。</p>
+  <p><b>市の特徴カード</b>：最初に1人1枚引きます（海辺・火山・工業・観光・山・港）。よいところと悪いところがあるので、特徴に合った発電所を選ぼう。</p>
+  <p><b>発電所を作りかえたいとき</b>は、2ターン目から、カードを選ぶ前に1ターン1回だけ作りかえられます。ただし<b>犠牲</b>あり：建設費1.5倍、取りこわし1基30億円、市民満足度−10。</p>
+  <p>総合点（3つの平均）がいちばん高い人が<b>最優秀市長</b>です。</p>
   <button class="go" id="bHowClose">わかった！</button>
 </div></div>
 
@@ -145,7 +143,7 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;bo
 .ctl .n{min-width:2.2em;text-align:center;font-weight:900;font-size:22px}
 .price{margin-left:auto;text-align:right;font-size:13px;line-height:1.3}
 .price b{font-size:20px}
-.side{position:sticky;top:70px}
+.side{position:sticky;top:70px}.side .kv b{text-align:right}
 .mix{display:flex;height:24px;border-radius:8px;overflow:hidden;background:var(--line);margin:6px 0}
 .mix i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px}
@@ -231,6 +229,27 @@ body.dim::after{content:"";position:fixed;inset:0;z-index:39;pointer-events:none
 .bub{background:var(--bg);border-radius:14px;padding:8px 12px;position:relative;font-size:16px;line-height:1.5}
 .bub small{display:block;font-size:12px;color:var(--sub)}
 .mood{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.mood svg{width:44px;height:44px}.mood .gb{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.mood .gb i{display:block;height:100%}
+.nrow{display:flex;gap:6px;flex-wrap:wrap}.npick{min-height:40px;padding:4px 14px;background:rgba(0,0,0,.35);color:#e6ebff;border:1px solid rgba(255,255,255,.3)}.npick[aria-pressed=true]{background:#ffc93d;color:#2a1600;border-color:#ffc93d}
+.mrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.glass .mname{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px}
+.mayor{display:inline-block;background:var(--mc);color:#fff;border-radius:99px;padding:2px 14px;font-weight:900}
+.rk{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;color:#fff;font-weight:900;font-size:18px;padding:0 6px;vertical-align:middle}.rk.big{min-width:56px;height:56px;font-size:34px;border-radius:12px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.st{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center}.st small{display:block;font-size:13px;color:var(--sub)}.st b{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}.st .d{font-size:14px;font-weight:700}.st .gb{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.st .gb i{display:block;height:100%}
+.evs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1200px}.evs4 .ev{min-height:400px}.evs4 .front h3{font-size:18px}.evs4 .front p{font-size:13px;line-height:1.45}.evs4 .front .epic{height:140px}.evs4 .tx{padding:10px 12px 12px}
+.effs{display:flex;flex-wrap:wrap;gap:4px 10px;font-weight:900;font-size:14px;margin-top:auto;border-top:2px dashed var(--line);padding-top:6px}
+.slot.notme:not(.done) .ev{filter:brightness(.6)}.slot.other{opacity:.55;transform:scale(.95);transition:all .5s}.slot.other .rays{display:none}
+.hand{text-align:center;max-width:620px;margin:40px auto}.hand h2{font-size:clamp(26px,4vw,38px);margin:8px 0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}.intro .pic{max-width:520px}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}.tbl th,.tbl td{padding:10px;border-bottom:2px dashed var(--line);text-align:left}.tbl th{font-size:14px;color:var(--sub)}
+.winner{text-align:center;background:radial-gradient(circle at 50% 40%,#fff6d0,#ffe08a 45%,#f5b93b);border:3px solid #ffc93d}.winner .small{color:#6b4a00}.wname{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(40px,7vw,80px);color:#5a3500;margin:6px 0}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+@media(max-width:800px){.evs4{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+.popb{margin-top:12px;padding:12px 16px}.ppl{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.pp{width:18px;height:26px;animation:popin2 .4s ease-out both}@keyframes popin2{from{opacity:0;transform:translateY(8px)}}
+.kv.bonus{background:linear-gradient(90deg,rgba(255,214,110,.35),transparent);border-radius:8px;padding-inline:6px}
+.rebtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(180deg,#3b1060,#1a0630);color:#f1e6ff;border:2px solid #8a4bd6;box-shadow:0 0 16px rgba(130,50,220,.5);margin-bottom:12px}.rebtn small{font-size:12px;color:#d9b8ff;font-weight:500}
+.mini{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:12px}.mini span{display:inline-flex;align-items:center;gap:4px}
+.trait{display:inline-block;background:#13263a;color:#ffe9a8;border:1px solid #ffc93d;border-radius:99px;padding:1px 12px;font-size:14px;font-weight:700;vertical-align:middle}
+.trwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:center;perspective:1200px}.trwrap .ev{min-height:470px}.trwrap .front .epic{height:190px}
+@media(max-width:700px){.trwrap{grid-template-columns:1fr}}
 .foot{text-align:center;font-size:13px;color:var(--sub);padding:20px}
 </style>
 <canvas id="fxCanvas" aria-hidden="true"></canvas><div id="flashL" aria-hidden="true"></div>
@@ -307,57 +326,20 @@ const EPIC={
  save:()=>sky()+ground()+house(30,52,true,1.4)+house(90,56,false,1.2)+`<text x="132" y="40" font-size="24" font-weight="900" fill="#0b7a43">↓</text>`
 };
 
-/* ===== 発電所データ ===== */
+/* ===== 発電所データ（お金は億円） ===== */
 const P=[
- {id:'lng',name:'LNG火力',col:'#f2a516',cost:60,out:10,co2:4,fuel:'lng',fc:6,m:0,say:'天然ガスを燃やす。日本でいちばん多い発電方法。',b:[['i','燃料は輸入']]},
- {id:'coal',name:'石炭火力',col:'#55595e',cost:50,out:10,co2:8,fuel:'coal',fc:4,m:0,say:'石炭を燃やす。燃料は安いけど、CO2がとても多い。',b:[['i','燃料は輸入']]},
- {id:'oil',name:'石油火力',col:'#8b5a2b',cost:45,out:6,co2:5,fuel:'oil',fc:8,m:0,say:'石油を燃やす。燃料が高く、ほとんど中東から来る。',b:[['i','燃料は輸入']]},
- {id:'nuc',name:'原子力',col:'#8a63d2',cost:60,out:10,co2:0,fc:2,m:0,max:5,say:'少しの燃料でたくさん発電。でも事故が起きると大変。',b:[['d','準国産'],['i','全国で5基まで']]},
- {id:'pv',name:'太陽光',col:'#ffc928',cost:20,out:3,co2:0,m:.5,v:'sun',say:'太陽の光で発電。安く建てられるけど、夜と雨はダメ。',b:[['w','天気しだい'],['d','国産']]},
- {id:'wind',name:'風力',col:'#7fc8a9',cost:30,out:3,co2:0,m:.5,v:'wind',max:10,say:'風で風車を回す。風がないと発電しない。',b:[['w','天気しだい'],['d','国産']]},
- {id:'hydro',name:'水力',col:'#2f80ed',cost:50,out:3,co2:0,m:.5,v:'water',max:5,say:'ダムや川の水の力で発電。新しく作れる場所は少ない。',b:[['d','国産'],['i','全国で5か所まで']]},
- {id:'geo',name:'地熱',col:'#e07a5f',cost:70,out:4,co2:0,m:1,max:4,say:'火山の地下の熱で発電。昼も夜も安定。場所が少ない。',b:[['d','国産'],['i','全国で4か所まで']]},
- {id:'bio',name:'バイオマス',col:'#6a994e',cost:25,out:2,co2:0,fuel:'bio',fc:2,m:0,say:'木くずなどを燃やす。CO2は「ゼロ」と考える。',b:[['d','国産もある']]},
- {id:'bat',name:'蓄電池',col:'#9aa3ab',cost:30,out:0,co2:0,m:.5,say:'電気をためる大きな電池。太陽光や風力の電気をムダにしない。',b:[['w','発電はしない']]},
- {id:'pero',name:'ペロブスカイト太陽電池',col:'#5a3d8c',cost:18,out:3,co2:0,m:.5,v:'sun',unlock:2030,say:'ビルの壁にも貼れる、うすい太陽電池。日本生まれ。',b:[['w','天気しだい'],['d','国産']]},
- {id:'h2',name:'水素発電',col:'#59c3e0',cost:80,out:10,co2:1,fuel:'h2',fc:9,unlock:2033,say:'水素を燃やす。CO2がほとんど出ない。燃料はまだ高い。',b:[['i','燃料は輸入']]}
+ {id:'lng',name:'LNG火力',col:'#f2a516',cost:120,out:10,co2:.4,run:1.2,say:'天然ガスを燃やす。日本でいちばん多い発電方法。',b:[['i','燃料は輸入']]},
+ {id:'coal',name:'石炭火力',col:'#55595e',cost:100,out:10,co2:.8,run:.8,say:'燃料は安いけど、CO2がとても多い。',b:[['i','燃料は輸入']]},
+ {id:'oil',name:'石油火力',col:'#8b5a2b',cost:90,out:6,co2:.7,run:2,say:'燃料が高く、ほとんど中東から来る。',b:[['i','燃料は輸入']]},
+ {id:'nuc',name:'原子力',col:'#8a63d2',cost:220,out:12,co2:0,run:.4,max:2,say:'少しの燃料でたくさん発電。でも地震のときは止まる。',b:[['d','準国産'],['i','2つまで']]},
+ {id:'pv',name:'太陽光',col:'#ffc928',cost:40,out:3,co2:0,run:.2,say:'安く建てられる。夜と雨はダメ。置きすぎると反対も。',b:[['w','天気しだい'],['d','国産']]},
+ {id:'wind',name:'風力',col:'#7fc8a9',cost:60,out:3,co2:0,run:.3,max:8,say:'風で回す。台風のときは止まる。',b:[['w','天気しだい'],['d','国産']]},
+ {id:'hydro',name:'水力',col:'#2f80ed',cost:100,out:3,co2:0,run:.3,max:3,say:'ダムの水で発電。安定しているが、水不足に弱い。',b:[['d','国産'],['i','3つまで']]},
+ {id:'geo',name:'地熱',col:'#e07a5f',cost:140,out:4,co2:0,run:.5,max:2,say:'火山の熱で発電。昼も夜も安定。場所が少ない。',b:[['d','国産'],['i','2つまで']]},
+ {id:'bio',name:'バイオマス',col:'#6a994e',cost:50,out:2,co2:0,run:1,say:'木くずを燃やす。CO2は「ゼロ」と考える。',b:[['d','国産もある']]},
+ {id:'bat',name:'蓄電池',col:'#9aa3ab',cost:60,out:0,co2:0,run:0,say:'電気をためる。天気しだいの発電を助け、停電をふせぐ。',b:[['w','発電はしない']]}
 ];
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
-const INIT={lng:3,coal:3,oil:1,nuc:1,pv:4,wind:1,hydro:3,bio:2};
-const FUEL=[['oil','石油',()=>drum(14,10,1.4)],['lng','天然ガス（LNG）',()=>tank(12,6,1.4)],['coal','石炭',()=>coal(6,14,1.6)]];
-
-/* ===== ニュースカード ===== */
-const W=[
- {pic:'strait',t:'中東の海で、また船が止まる',tag:'2026年にも実際に起きた',r:1,x:'石油やガスを運ぶ船が通る「ホルムズ海峡」が、また通りにくくなりました。日本の石油は9割以上が中東から来ます。',e:'石油の値段が大きく上がる！',f:s=>{mul(s,'oil',1.5);mul(s,'lng',1.15)}},
- {pic:'peace',t:'戦争が止まり、船がまた通れる',tag:'2026年に実際に起きた',r:1,x:'2026年6月ごろ、アメリカとイランが戦いをやめる約束をし、止まっていた船が動き出しました。',e:'石油とガスの値段が下がる',f:s=>{mul(s,'oil',.7);mul(s,'lng',.85)}},
- {pic:'lngship',t:'世界中でガスの取り合い',tag:'2022年に実際に起きた',r:1,x:'ロシアとウクライナの戦争のあと、ヨーロッパがガスをたくさん買い、日本が買うガスも高くなりました。',e:'ガス（LNG）の値段が上がる',f:s=>mul(s,'lng',1.5)},
- {pic:'yenDown',t:'円安になった',tag:'起こりうる',x:'円の力が弱くなると、外国から買う燃料が高くなります。',e:'輸入する燃料がぜんぶ高くなる',f:s=>['oil','lng','coal','h2','bio'].forEach(k=>mul(s,k,1.2))},
- {pic:'yenUp',t:'円高になった',tag:'起こりうる',x:'円の力が強くなり、外国の燃料を安く買えます。',e:'輸入する燃料が少し安くなる',f:s=>['oil','lng','coal','h2','bio'].forEach(k=>mul(s,k,.9))},
- {pic:'flood',t:'石炭がとれる国で大洪水',tag:'過去に実際に起きた',r:1,x:'大雨で炭鉱が水びたしになり、石炭が出せなくなりました。',e:'石炭の値段が上がる',f:s=>mul(s,'coal',1.4)},
- {pic:'lngNew',t:'外国に新しいガス工場ができた',tag:'計画が進んでいる',x:'アメリカなどで、ガスを船で運べるようにする工場が動き出しました。',e:'ガス（LNG）の値段が下がる',f:s=>mul(s,'lng',.8)},
- {pic:'co2tax',t:'CO2を出すとお金がかかるルール',tag:'日本では2026年度から本格スタート',r:1,x:'CO2をたくさん出す会社は、そのぶんお金をはらうしくみが強まりました。石炭火力は特に大変です。',e:'これから火力はCO2の分だけお金がかかる',f:s=>{s.carbon+=.5}},
- {pic:'metal',t:'電池やパネルの材料が値上がり',tag:'起こりうる',x:'電池に使う金属などの値段が上がりました。',e:'次の年、太陽光と蓄電池を建てるお金が1.3倍',f:s=>{['pv','pero','bat'].forEach(k=>s.next[k]=1.3)}},
- {pic:'pero',t:'うすい太陽電池が大量生産へ',tag:'実用化が進んでいる',x:'ペロブスカイト太陽電池の材料「ヨウ素」は、日本でたくさんとれます。',e:'次の年、ペロブスカイトを建てるお金が0.7倍',f:s=>{s.next.pero=.7}},
- {pic:'windUp',t:'風車の建設費が急に値上がり',tag:'2025年に実際に起きた',r:1,x:'材料の値上がりで、大きな会社が海の風力発電の計画をやめました。',e:'次の年、風力を建てるお金が1.4倍',f:s=>{s.next.wind=1.4}},
- {pic:'h2ship',t:'水素を船で運ぶしくみができる',tag:'計画が進んでいる',x:'外国でつくった水素を、船で大量に運べるようになってきました。',e:'水素の値段が下がる',f:s=>mul(s,'h2',.8)}
-];
-const D=[
- {pic:'heat',t:'記録的な猛暑',tag:'近年くり返し起きている',r:1,x:'エアコンを使う家が急に増えました。',e:'この年、使う電気が増える',f:(s,m)=>{m.dem*=1.07}},
- {pic:'dc',t:'AIのデータセンターが急増',tag:'2026年いま進んでいる',r:1,x:'生成AIを動かすコンピューターの建物は、町ひとつ分ほどの電気を使うこともあります。',e:'これからずっと、使う電気が増える',f:s=>{s.bonus+=5}},
- {pic:'cloudy',t:'雨の日が続く',tag:'起こりうる',x:'梅雨が長引いて、太陽が出ません。',e:'この年、太陽光の発電が半分くらいに',f:(s,m)=>{m.sun*=.55}},
- {pic:'sunny',t:'晴れの日が続く',tag:'起こりうる',x:'太陽光がフル回転！でも、電気が余ると捨てることになります。',e:'この年、太陽光の発電が増える',f:(s,m)=>{m.sun*=1.3}},
- {pic:'typhoon',t:'大型台風がやってきた',tag:'毎年のように起きる',x:'風が強すぎると、こわれないように風車を止めます。',e:'この年、風力がほとんど発電できない',f:(s,m)=>{m.wind*=.3;m.sun*=.8}},
- {pic:'windy',t:'ちょうどいい風がふく',tag:'起こりうる',x:'風車がよく回る一年になりました。',e:'この年、風力の発電が増える',f:(s,m)=>{m.wind*=1.4}},
- {pic:'quake',t:'大きな地震が発生',tag:'日本ではいつでも起こりうる',r:1,x:'安全を確かめるため、原子力発電所をすべて止めました。火力発電所も1つ止まりました。',e:'この年、原子力が止まる＋火力1つ停止',f:(s,m)=>{m.nucStop=true;m.tStop++}},
- {pic:'drought',t:'雨がふらず水不足',tag:'起こりうる',x:'ダムの水が少なくなりました。',e:'この年、水力の発電が減る',f:(s,m)=>{m.water*=.6}},
- {pic:'led',t:'省エネが広がる',tag:'いま進んでいる',x:'LED電球や省エネのエアコンにかえる家が増えました。',e:'これからずっと、使う電気が減る',f:s=>{s.bonus-=3}},
- {pic:'ev',t:'電気自動車がふえる',tag:'いま進んでいる',x:'ガソリンではなく電気で走る車が増えました。',e:'これからずっと、使う電気が増える',f:s=>{s.bonus+=3}},
- {pic:'protest',t:'「森を切らないで」の声',tag:'各地で起きている',r:1,x:'山の森を切って太陽光パネルを置く計画に、反対の声が上がりました。',e:'次の年、太陽光を建てるお金が1.5倍',f:s=>{s.next.pv=1.5}},
- {pic:'grid',t:'送電線をパワーアップ',tag:'計画が進んでいる',x:'となりの地方と電気をやりとりできる電線が太くなりました。',e:'太陽光・風力の電気を、もっとムダなく使える',f:s=>{s.grid+=.06}},
- {pic:'cold',t:'きびしい寒さ',tag:'起こりうる',x:'暖房を使う家が急に増えました。',e:'この年、使う電気が増える',f:(s,m)=>{m.dem*=1.06}},
- {pic:'broken',t:'古い火力発電所が故障',tag:'起こりうる',x:'長く使ってきた発電所がこわれて止まりました。',e:'この年、火力1つが停止',f:(s,m)=>{m.tStop++}},
- {pic:'consent',t:'原子力の再稼働に地元がOK',tag:'2026年、新潟の柏崎刈羽で実際に',r:1,x:'安全対策の工事や説明会を重ねて、地元が運転の再開に同意しました。',e:'次の年、原子力を建てるお金が0.7倍',f:s=>{s.next.nuc=.7}}
-];
 function mul(s,k,v){s.price[k]=Math.round(Math.min(2.6,Math.max(.6,s.price[k]*v))*100)/100}
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const grade=v=>v>=90?'S':v>=75?'A':v>=60?'B':'C';
@@ -389,31 +371,6 @@ function town({lit=1,co2=.2,sunF=1,windF=1,own={},short=false}){
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let rnd=Math.random;
 
-/* ===== ニュースへの「どうする？」 ===== */
-const KIND={strait:'shock',lngship:'shock',yenDown:'shock',flood:'shock',peace:'cheap',yenUp:'cheap',lngNew:'cheap',h2ship:'cheap',co2tax:'carbon',metal:'costup',windUp:'costup',protest:'protest',heat:'hot',cold:'hot',dc:'dc',quake:'lack',typhoon:'lack',drought:'lack',broken:'lack',cloudy:'lack'};
-const CH={
- shock:[{t:'電気代を上げる',d:'お金は守れる。でも町の人は困る',v:'値上げ',f:(s,m)=>{s.money+=30;s.mood-=15}},
-        {t:'節電をお願いする',d:'使う電気が少しへる。がまんする人も',v:'節電',f:(s,m)=>{m.dem*=.95;s.mood-=6}},
-        {t:'国のお金で電気代をおさえる',d:'町の人は助かる。でもお金がへる',v:'補助',f:(s,m)=>{s.money-=30;s.mood+=6}}],
- cheap:[{t:'安いうちに燃料を買いだめ',d:'お金を使うが、次の年の燃料が安くなる',v:'買いだめ',f:s=>{s.money-=25;s.hedge=true}},
-        {t:'電気代を下げる',d:'町の人は喜ぶ。お金は少しへる',v:'値下げ',f:s=>{s.money-=15;s.mood+=10}},
-        {t:'何もしない',d:'そのまま',v:'',f:()=>{}}],
- carbon:[{t:'石炭をへらす会社を応援する',d:'お金を使うが、CO2の支払いが軽くなる',v:'応援',f:s=>{s.money-=30;s.carbon=Math.max(0,s.carbon-.25)}},
-        {t:'ルールどおりに進める',d:'そのまま',v:'',f:()=>{}}],
- costup:[{t:'建てるのを1年待つ',d:'そのまま（次の年は高い）',v:'',f:()=>{}},
-        {t:'材料を先にまとめて買う',d:'お金を使って、値上がりを半分にする',v:'先買い',f:s=>{s.money-=20;for(const k in s.next)if(s.next[k]>1)s.next[k]=Math.round((1+(s.next[k]-1)/2)*100)/100}}],
- protest:[{t:'住民と話し合う',d:'お金と時間を使うが、町の人は安心する',v:'話し合い',f:s=>{s.money-=10;s.next.pv=1.2;s.mood+=8}},
-        {t:'計画をそのまま進める',d:'建てるお金は上がらない。でも不満が高まる',v:'強行',f:s=>{s.next.pv=1;s.mood-=12}}],
- hot:[{t:'がまんせず使ってもらう',d:'命と健康を守る。電気はたくさん必要',v:'使ってOK',f:(s,m)=>{s.mood+=6}},
-      {t:'節電ポイントを配る',d:'お金を使って、使う電気を少しへらす',v:'ポイント',f:(s,m)=>{s.money-=15;m.dem*=.97;s.mood+=2}},
-      {t:'節電をお願いする',d:'使う電気がへる。でもつらい人も',v:'節電',f:(s,m)=>{m.dem*=.95;s.mood-=8}}],
- dc:[{t:'データセンターを受け入れる',d:'税金が入り、町に仕事が増える。電気はもっと必要に',v:'受け入れ',f:s=>{s.money+=40;s.mood+=4}},
-     {t:'ことわる',d:'電気の増え方をおさえる。でも町の仕事は増えない',v:'ことわる',f:s=>{s.bonus-=5;s.mood-=4}}],
- lack:[{t:'となりの地域から電気を買う',d:'お金はかかるが、停電をふせぎやすい',v:'融通',f:(s,m)=>{s.money-=20;m.imp+=8}},
-       {t:'節電をお願いする',d:'使う電気をへらす。がまんする人も',v:'節電',f:(s,m)=>{m.dem*=.95;s.mood-=8}},
-       {t:'このままがんばる',d:'お金は使わない。停電するかも',v:'',f:()=>{}}]
-};
-
 /* ===== 町の人の声 ===== */
 const PPL={haruka:['はるか','中学生','#3b2a20','#f4c9a8'],sato:['さとうさん','会社員','#222','#f1c7a3'],tanaka:['たなかさん','農家','#bbb','#e9b98f'],yamada:['やまださん','工場長','#555','#efc39c'],suzuki:['すずきさん','子育て中','#6b3d24','#f6d0b0']};
 function face(who,mood){const [,, hair,skin]=PPL[who];
@@ -421,33 +378,6 @@ function face(who,mood){const [,, hair,skin]=PPL[who];
   const brow=mood==='angry'?'<path d="M15 19 L24 22 M41 19 L32 22" stroke="#3a2416" stroke-width="2.5" stroke-linecap="round"/>':'';
   const bg=mood==='happy'?'#d9f5e5':mood==='angry'?'#ffe1dc':'#e6edf3';
   return `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="${bg}"/><circle cx="28" cy="29" r="17" fill="${skin}"/><path d="M11 26 Q12 9 28 9 Q44 9 45 26 Q40 16 28 16 Q16 16 11 26 Z" fill="${hair}"/><circle cx="21" cy="26" r="2.4" fill="#2a1a10"/><circle cx="35" cy="26" r="2.4" fill="#2a1a10"/>${brow}${mouth}</svg>`}
-function voices(r,m){
-  const c=m.choices||[],nucShare=(r.mix.nuc||0)/Math.max(1,r.served),out=[],used=new Set();
-  const rules=[
-   [r.short>0,'suzuki','angry','停電で冷蔵庫の中身がダメになったの…'],
-   [c.includes('値上げ'),'sato','angry','電気代が上がった！家計がピンチだよ'],
-   [c.includes('強行'),'tanaka','angry','森を切るなんて。話を聞いてほしかった'],
-   [c.includes('話し合い'),'tanaka','happy','ちゃんと説明してくれて、なっとくできたよ'],
-   [c.includes('節電'),'haruka','neutral','節電でエアコン28度…あつい〜'],
-   [c.includes('受け入れ'),'yamada','happy','AIの会社が来て、町に仕事が増えたぞ'],
-   [c.includes('ことわる'),'yamada','neutral','仕事が増えるチャンスだったのになあ'],
-   [c.includes('補助'),'sato','happy','電気代をおさえてくれて助かった！'],
-   [c.includes('値下げ'),'suzuki','happy','電気代が安くなってうれしい！'],
-   [c.includes('融通'),'yamada','neutral','となりの地域に助けてもらったね'],
-   [c.includes('買いだめ'),'sato','neutral','燃料の買いだめ？来年が安くなるならいいけど'],
-   [r.fuelCost>40,'yamada','angry','燃料が高くて、工場の電気代が大変だ'],
-   [r.nucStopped>0,'suzuki','neutral','地震のあと、原子力発電所は大丈夫なのかな'],
-   [r.curt>.5,'tanaka','neutral','晴れた日に電気を捨ててるって本当？もったいない'],
-   [r.sc.env>=70,'haruka','happy','空がきれいになってきた気がする！'],
-   [r.sc.env<35,'tanaka','neutral','最近、空がかすんで見えるのう'],
-   [r.self>=.45,'yamada','happy','外国のニュースにふり回されなくなってきた'],
-   [nucShare>.25,'haruka','neutral','原子力が多いと安定するけど、もしもの時が心配'],
-   [S.mood<30,'sato','angry','大臣、ちゃんと考えてるの？'],
-   [true,'suzuki','happy','今年もちゃんと電気が使えた。ありがとう！'],
-   [true,'haruka','neutral','電気って、どこから来てるんだろう？']];
-  for(const [ok,who,md,txt] of rules){if(ok&&!used.has(who)&&out.length<3){used.add(who);out.push([who,md,txt])}}
-  return out.map(([who,md,txt])=>`<div class="voice">${face(who,md)}<div class="bub"><small>${PPL[who][0]}（${PPL[who][1]}）</small>${txt}</div></div>`).join('');
-}
 const moodFace=v=>face('suzuki',v>=60?'happy':v>=35?'neutral':'angry');
 const moodBar=v=>`<div class="mood">${moodFace(v)}<div style="flex:1"><div class="small" style="display:flex;justify-content:space-between"><span>町の人の気持ち</span><b>${v}</b></div><div class="gb"><i style="width:${v}%;background:${v>=60?'#2fae6a':v>=35?'#f0b000':'#e8251a'}"></i></div></div></div>`;
 
@@ -496,7 +426,7 @@ function flashScreen(col,op,ms=650){const f=$('#flashL');if(!f||RM)return;f.styl
 let busy=false;const GQ=[];
 async function gacha(btn,c,done){
   if(btn.classList.contains('open'))return;if(busy){if(!GQ.some(q=>q[0]===btn))GQ.push([btn,c,done]);return}busy=true;
-  const slot=btn.parentElement,r=RANK[c.pic]||'normal',rev=r==='light'&&Math.random()<.3,hint=rev?'dark':r;
+  const slot=btn.parentElement,r=c.rank||RANK[c.pic]||'normal',rev=r==='light'&&Math.random()<.3,hint=rev?'dark':r;
   const box=()=>{const b=btn.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
   if(!RM){slot.style.setProperty('--aura',AURA[hint]);slot.classList.add('charge');SFX.charge();
     const iv=setInterval(()=>{const [x,y]=box();spawn(x,y,6,'conv',AURA[hint])},90);
@@ -530,192 +460,326 @@ function heroFx(){const c=$('#heroFx');if(!c)return;const x=c.getContext('2d');l
       x.globalAlpha=a*(light?Math.min(1,(p.x-.5)*3):Math.min(1,(.5-p.x)*3));x.fillStyle=light?'#ffd76e':'#a070ff';x.beginPath();x.arc(px,py,p.s*(light?1:1.6),0,7);x.fill()}
     x.globalAlpha=1;if(!RM)requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
-/* ===== ゲーム本体 ===== */
-let S;
-function newGame(){const code=($('#code').value.match(/\d+/)||[''])[0];rnd=code?mulberry32(Number(code)*7919+13):Math.random;S={code,mood:60,hedge:false,team:($('#team').value.trim()||'チーム'),t:0,money:150,own:{...INIT},price:{oil:1.8,lng:1.3,coal:1.1,h2:1.6,bio:1},carbon:0,bonus:0,grid:0,next:{},cur:{},hist:[],cart:{}};startTurn()}
-function top(){$('#sTeam').innerHTML=S?`<span>チーム</span><strong>${esc(S.team)}</strong>${S.code?`<span>コード ${S.code}</span>`:''}`:'';$('#sYear').innerHTML=S?`<span>${S.t+1}/5回目</span><strong>${YEARS[S.t]}年</strong>`:'';$('#sMoney').innerHTML=S?`<span>お金</span><strong style="color:${S.money<0?'#ff8a80':'#fff'}">${fmt(S.money)}</strong>`:''}
-const stage=$('#stage');
-function show(h){stage.innerHTML=h;top();window.scrollTo({top:0})}
-const cnt=id=>S.own[id]||0;
-const demand=()=>BASE[S.t]+S.bonus;
+/* ===== 市長バトル：ゲーム本体 ===== */
+const START_MONEY=1800, PRICE=3, DEMAND=[100,101,102,103,104];
+let G=null;
+const yen=v=>`${Math.round(v).toLocaleString('ja-JP')}億円`;
+const sgn=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v)).toLocaleString('ja-JP');
+const RANKS=v=>v>=90?'S':v>=75?'A':v>=60?'B':v>=40?'C':'D';
+const RCOL={S:'#c9a000',A:'#2fae6a',B:'#2f80ed',C:'#f08a00',D:'#e8251a'};
+const chip=(r,big)=>`<span class="rk${big?' big':''}" style="background:${RCOL[r]}">${r}</span>`;
+const econScore=m=>clamp(m/30);
+const TAX_PER_MAN=10; /* 人口1万人あたりの税収（億円） */
+const taxOf=p=>p.pop/10000*TAX_PER_MAN*(trOf(p).tax||1);
+const ENV_BONUS={S:50,A:25};
+const man=v=>`${(v/10000).toFixed(1)}万人`;
+function flash(b,msg){const s=b.closest('.ctl')?.querySelector('.price');if(s){const o=s.innerHTML;s.innerHTML=`<b style="color:var(--red);font-size:15px">${msg}</b>`;setTimeout(()=>{if(s.isConnected)s.innerHTML=o},1200)}}
+const envScore=p=>{const a=p.ints.length?p.ints.reduce((x,y)=>x+y,0)/p.ints.length:p.plan.int;return clamp(100-a*120)};
+const total=p=>Math.round((econScore(p.money)+envScore(p)+p.social)/3);
+const own=(p,id)=>p.own[id]||0;
 
-function startTurn(){
-  if(S.t>0)for(const k in S.price){const base=k==='h2'?1.6-S.t*.12:1;S.price[k]=Math.round((base+(S.price[k]-base)*.6)*100)/100}
-  const hedged=S.hedge;if(S.hedge){['oil','lng','coal'].forEach(k=>mul(S,k,.85));S.hedge=false}
-  S.money+=INCOME;S.cur=S.next;S.next={};S.cart={};
-  const yr=YEARS[S.t];const unl=P.filter(p=>p.unlock===yr);
-  const head=S.t===0
-   ?`<div class="say"><b>たいへんです！</b>中東で戦争が起き、石油やガスを運ぶ船が「ホルムズ海峡」を通れなくなりました。燃料の値段がどんどん上がっています。</div><div class="say">日本の電気は、いま<b>約7割を火力発電</b>でつくっています。その燃料は、ほとんど外国から船で運んでいます。</div><div class="say">しかもこれから、<b>AIのデータセンター</b>などで使う電気が増えていきます。</div>`
-   :`<div class="say">${yr}年になりました。使う電気は<b>${demand()}</b>になりそうです。</div>`+(unl.length?`<div class="good"><b>新しい発電所が建てられるようになった！</b> ${unl.map(p=>p.name).join('、')}</div>`:'');
-  const cm=Object.entries(S.cur).map(([k,v])=>`${PM[k].name}が${v>1?'高い':'安い'}（${v}倍）`).join('、');
-  const fuel=FUEL.map(([k,n,ic])=>{const [t,c]=lvTxt(S.price[k]);return `<div class="fuel"><svg viewBox="0 0 50 34">${ic()}</svg><b>${n}</b><span class="lv" style="background:${c}">${t}</span></div>`}).join('');
-  show(`<section class="brief"><div class="panel"><div class="small">世界のようす</div><div class="year">${yr}年</div>${S.t===0?svg(EPIC.strait(),'0 0 160 110','中東から日本へ向かう船が海峡で止められている地図'):''}${head}${hedged?`<div class="good">去年買いだめした燃料のおかげで、燃料が少し安くなっています。</div>`:''}${cm?`<div class="warn">今年の建てるお金：${cm}</div>`:''}${S.t>0?moodBar(S.mood):''}</div>
-  <div class="panel"><h2 style="font-size:24px">燃料の値段</h2><p class="small" style="margin:4px 0">火力発電は燃料を燃やすので、燃料が高いと電気代も高くなります。</p>${fuel}
-   ${S.carbon?`<div class="warn">CO2を出すとお金がかかるルールがあります。</div>`:''}
-   <div class="kv" style="margin-top:8px"><span>使う電気の量（予想）</span><b>${demand()}</b></div>
-   <div class="kv"><span>使えるお金（+${INCOME}もらった）</span><b>${fmt(S.money)}</b></div>
-   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="go" id="bToBuild">発電所をえらぶ →</button></div></div></section>`);
-  $('#bToBuild').onclick=build;
+/* ---- 市の特徴カード ---- */
+const TR={
+ umi:{name:'海辺の市',pic:'wind',good:'海風が強い：風力の発電1.3倍、12基まで建てられる',bad:'台風の被害が2倍',mod:m=>{m.wind*=1.3},max:{wind:12},ev:{typhoon:(m,p)=>{m.money-=own(p,'wind')*6+own(p,'pv')*2}}},
+ kazan:{name:'火山の市',pic:'geo',good:'地熱が豊富：地熱の発電1.5倍、5基まで・110億円で建てられる',out:{geo:1.5},bad:'地震のとき市民満足度が大きく下がる',max:{geo:5},cost:{geo:110},ev:{quake:m=>{m.social-=6}}},
+ kogyo:{name:'工業の市',pic:'broken',good:'工場が多い：税収1.5倍、最初の予算+300億円',bad:'使う電気も1.2倍',tax:1.5,dem:1.2,budget:300},
+ kanko:{name:'観光の市',pic:'cold',good:'観光が人気：環境ボーナスが2倍',bad:'環境がDランクだと観光客が減り、満足度ダウン',envMul:2},
+ yama:{name:'山の市',pic:'hydro',good:'川が多い：水力の発電1.5倍、6基まで・80億円で建てられる',out:{hydro:1.5},bad:'水不足のとき水力がもっと弱る',max:{hydro:6},cost:{hydro:80},ev:{drought:m=>{m.water*=.6}}},
+ minato:{name:'港の市',pic:'lngNew',good:'大きな港：輸入燃料が15%安い',bad:'海峡封鎖や円安の打撃が大きい',mod:m=>{for(const k in m.fuel)m.fuel[k]*=.85},ev:{strait:m=>{m.fuel.oil*=1.2;m.fuel.lng*=1.2},yenDown:m=>{for(const k in m.fuel)m.fuel[k]*=1.15}}}
+};
+const TRK=Object.keys(TR);
+const trOf=p=>TR[p&&p.trait]||{};
+const maxOf=(q,p)=>(trOf(p).max||{})[q.id]||q.max;
+const costOfQ=(q,p)=>(trOf(p).cost||{})[q.id]||q.cost;
+const trTag=p=>p.trait?`<span class="trait">${TR[p.trait].name}</span>`:'';
+
+/* ---- 1年分の計算（イベントの影響もここで） ---- */
+function baseMods(p){const m={sun:.9,wind:.9,water:1,dem:1,fuel:{lng:1,coal:1,oil:1,bio:1},nucStop:false,tStop:0,money:0,social:0,carbon:0,flex:0,tags:[]};const tr=trOf(p);if(tr.mod)tr.mod(m);return m}
+function simulate(p,t,m){
+  const dem=DEMAND[t]*m.dem*(trOf(p).dem||1), rows=[];
+  let st=0,va=0,cost=0;
+  if(own(p,'nuc')){if(m.nucStop)rows.push('nucstop');else{st+=own(p,'nuc')*PM.nuc.out;cost+=own(p,'nuc')*PM.nuc.out*PM.nuc.run}}
+  const om=trOf(p).out||{};st+=own(p,'hydro')*3*(om.hydro||1)*m.water+own(p,'geo')*4*(om.geo||1)+own(p,'bio')*2;
+  cost+=own(p,'hydro')*3*.3+own(p,'geo')*4*.5+own(p,'bio')*2*PM.bio.run*m.fuel.bio;
+  va=own(p,'pv')*3*m.sun+own(p,'wind')*3*m.wind;
+  cost+=own(p,'pv')*3*PM.pv.run+own(p,'wind')*3*PM.wind.run+own(p,'bat')*1;
+  const allow=dem*(.35+.08*own(p,'bat')+m.flex);
+  let vaUse=Math.min(va,allow),curt=va-vaUse;
+  if(st+vaUse>dem){const c=Math.min(st+vaUse-dem,vaUse);vaUse-=c;curt+=c}
+  let need=Math.max(0,dem-st-vaUse),co2=0;
+  const th=['coal','lng','oil'].filter(k=>own(p,k)).map(k=>({k,n:own(p,k),mc:PM[k].run*m.fuel[k]+PM[k].co2*m.carbon})).sort((a,b)=>a.mc-b.mc);
+  let stop=m.tStop;for(const k of ['oil','coal','lng']){const u=th.find(x=>x.k===k);while(u&&stop>0&&u.n>0){u.n--;stop--}}
+  const used={};
+  for(const u of th){const g=Math.min(u.n*PM[u.k].out,need);if(g>0){need-=g;used[u.k]=g;cost+=g*u.mc;co2+=g*PM[u.k].co2}}
+  if(need>0&&own(p,'bat')&&(own(p,'pv')+own(p,'wind'))){const b=Math.min(need,own(p,'bat')*3);need-=b;rows.push('batsave')}
+  const short=need,served=dem-short,rev=served*PRICE;
+  const profit=rev-cost+m.money;
+  const intensity=co2/dem, priceIdx=cost/Math.max(1,served);
+  /* その年の「暮らしやすさ」（市民満足度の目標値） */
+  let soc=70+m.social*1.5;
+  if(short>0)soc-=20+short/dem*200;
+  if(priceIdx<.8)soc+=10;else if(priceIdx<1)soc+=5;else if(priceIdx>1.6)soc-=15;else if(priceIdx>1.3)soc-=8;
+  if(intensity<.15)soc+=12;else if(intensity<.3)soc+=6;else if(intensity>.7)soc-=12;else if(intensity>.5)soc-=8;
+  if(curt>3)soc-=3;
+  soc=Math.max(0,Math.min(100,soc));
+  return {dem,served,short,curt,cost,rev,profit,co2,intensity,priceIdx,soc,used,rows,va:vaUse,st};
+}
+function planInfo(own_,t=0,trait){const p={own:own_,trait};const r=simulate(p,t,baseMods(p));return {cap:Object.entries(own_).reduce((a,[k,n])=>a+(PM[k].out||0)*n,0),...r,int:r.intensity}}
+
+/* ---- イベントカード（市長ごとに効き方が変わる） ---- */
+const EV=[
+ {pic:'strait',t:'ホルムズ海峡がふたたび封鎖',tag:'2026年にも実際に起きた',r:1,x:'石油やガスを運ぶ船が止まりました。',f:m=>{m.fuel.oil*=2;m.fuel.lng*=1.4}},
+ {pic:'peace',t:'停戦！タンカーが動き出す',tag:'2026年に実際に起きた',r:1,x:'船がまた通れるようになり、燃料が安くなりました。',f:m=>{m.fuel.oil*=.6;m.fuel.lng*=.75}},
+ {pic:'lngship',t:'世界でガスの取り合い',tag:'2022年に実際に起きた',r:1,x:'ヨーロッパがガスを大量に買い、値段が急上昇。',f:m=>{m.fuel.lng*=1.7}},
+ {pic:'yenDown',t:'急な円安',tag:'起こりうる',x:'外国から買う燃料が、ぜんぶ高くなりました。',f:m=>{for(const k in m.fuel)m.fuel[k]*=1.35}},
+ {pic:'yenUp',t:'円高で燃料が安く',tag:'起こりうる',x:'外国の燃料を安く買えるようになりました。',f:m=>{for(const k in m.fuel)m.fuel[k]*=.75}},
+ {pic:'flood',t:'石炭の産出国で大洪水',tag:'過去に実際に起きた',r:1,x:'炭鉱が水びたしになり、石炭が高くなりました。',f:m=>{m.fuel.coal*=1.8}},
+ {pic:'lngNew',t:'新しいガス工場が完成',tag:'計画が進んでいる',x:'世界のガスが増えて、値段が下がりました。',f:m=>{m.fuel.lng*=.65}},
+ {pic:'co2tax',t:'CO2に値段がつくルール',tag:'日本では2026年度から本格スタート',r:1,x:'CO2を出すほど、お金をはらうことになりました。',f:m=>{m.carbon=.6}},
+ {pic:'metal',t:'電池・パネルの材料が高騰',tag:'起こりうる',x:'太陽光パネルや蓄電池の修理代が上がりました。',f:(m,p)=>{m.money-=(own(p,'pv')+own(p,'bat'))*6}},
+ {pic:'windUp',t:'風車の部品が値上がり',tag:'2025年に実際に起きた',r:1,x:'風車の部品代が上がり、修理費がかさみます。',f:(m,p)=>{m.money-=own(p,'wind')*10}},
+ {pic:'pero',t:'新型太陽電池で発電アップ',tag:'実用化が進んでいる',x:'ビルの壁にも貼れる太陽電池で、太陽光が強くなりました。',f:m=>{m.sun*=1.3}},
+ {pic:'heat',t:'記録的な猛暑',tag:'近年くり返し起きている',r:1,x:'エアコンを使う家が急に増えました。',f:m=>{m.dem*=1.12}},
+ {pic:'cold',t:'きびしい寒波',tag:'起こりうる',x:'暖房を使う家が急に増えました。',f:m=>{m.dem*=1.1}},
+ {pic:'dc',t:'AIデータセンターがやってきた',tag:'2026年いま進んでいる',r:1,x:'税金が入るけれど、電気をたくさん使います。',f:m=>{m.dem*=1.12;m.money+=50;m.social+=2}},
+ {pic:'ev',t:'電気自動車ブーム',tag:'いま進んでいる',x:'ガソリン車から電気自動車へ。空気はきれいに。',f:m=>{m.dem*=1.05;m.social+=2}},
+ {pic:'led',t:'省エネ家電が広がる',tag:'いま進んでいる',x:'LEDや省エネエアコンで、使う電気がへりました。',f:m=>{m.dem*=.88}},
+ {pic:'cloudy',t:'雨の日が続く',tag:'起こりうる',x:'梅雨が長引いて、太陽が出ません。',f:m=>{m.sun*=.35}},
+ {pic:'sunny',t:'晴れの日が続く',tag:'起こりうる',x:'太陽光がフル回転！余ると捨てることにも。',f:m=>{m.sun*=1.45}},
+ {pic:'typhoon',t:'大型台風が直撃',tag:'毎年のように起きる',x:'風車を止め、こわれた所の修理が必要に。',f:(m,p)=>{m.wind*=.15;m.sun*=.7;m.money-=own(p,'wind')*6+own(p,'pv')*2}},
+ {pic:'windy',t:'ちょうどいい風',tag:'起こりうる',x:'風車がよく回る一年になりました。',f:m=>{m.wind*=1.6}},
+ {pic:'quake',t:'大きな地震',tag:'日本ではいつでも起こりうる',r:1,x:'原子力発電所は安全確認で停止。火力も1つ止まりました。',f:(m,p)=>{m.nucStop=true;m.tStop=1;if(own(p,'nuc'))m.social-=8}},
+ {pic:'drought',t:'雨が降らず水不足',tag:'起こりうる',x:'ダムの水が少なくなりました。',f:m=>{m.water*=.35}},
+ {pic:'protest',t:'「森を切らないで」の声',tag:'各地で起きている',r:1,x:'太陽光パネルを置きすぎた市では、反対運動が起きました。',f:(m,p)=>{if(own(p,'pv')>=5){m.social-=12;m.money-=30}}},
+ {pic:'grid',t:'送電線をパワーアップ',tag:'計画が進んでいる',x:'となりの地域と電気をやりとりしやすくなりました。',f:m=>{m.flex+=.12;m.social+=2}},
+ {pic:'broken',t:'古い火力発電所が故障',tag:'起こりうる',x:'長く使った火力発電所がこわれ、修理が必要に。',f:(m,p)=>{m.tStop=1;if(own(p,'coal')+own(p,'lng')+own(p,'oil'))m.money-=20}},
+ {pic:'consent',t:'原子力に地元の理解が進む',tag:'2026年、柏崎刈羽で実際に',r:1,x:'説明会を重ね、原子力のある市では理解が進みました。',f:(m,p)=>{if(own(p,'nuc')){m.social+=8;m.money+=20}}}
+];
+function applyCard(p,t,ev){
+  const b=simulate(p,t,baseMods(p)),m=baseMods(p);ev.f(m,p);const x=(trOf(p).ev||{})[ev.pic];if(x)x(m,p);const r=simulate(p,t,m);
+  const d={money:r.profit-b.profit,soc:r.soc-b.soc,co2:r.co2-b.co2};
+  const score=d.money/10+d.soc-d.co2*.5;
+  return {r,b,d,m,rank:score>2?'light':score<-4?'dark':'normal'};
 }
 
-const costOf=p=>Math.round(p.cost*(S.cur[p.id]||1));
-function build(){
-  const spent=()=>P.reduce((a,p)=>{const c=S.cart[p.id]||0;return a+(c>0?c*costOf(p):-c*5)},0);
+/* ---- 市民の声 ---- */
+function cityVoices(p,res,ev){
+  const r=res.r,d=res.d,out=[],used=new Set();
+  const rules=[
+   [r.short>0,'suzuki','angry','停電で冷蔵庫の中身がダメになったの…'],
+   [res.rank==='light'&&d.money>30,'yamada','happy','市長の読みが当たったな！市のお金がふえたぞ'],
+   [res.m.nucStop&&own(p,'nuc'),'suzuki','neutral','地震のあと、原子力発電所は大丈夫なのかな'],
+   [ev.pic==='protest'&&own(p,'pv')>=5,'tanaka','angry','森を切ってまでパネルを置くなんて…'],
+   [ev.pic==='consent'&&own(p,'nuc'),'tanaka','happy','説明を聞いて、少し安心したよ'],
+   [r.priceIdx>1.6,'sato','angry','電気代がまた上がった！家計がピンチだよ'],
+   [r.curt>3,'tanaka','neutral','晴れた日に電気を捨ててるって本当？もったいない'],
+   [res.b.short===0&&r.short===0&&res.rank==='dark','yamada','neutral','なんとか停電はしなかったけど、ヒヤッとしたな'],
+   [r.intensity<.15,'haruka','happy','空がきれい！この町の電気はクリーンなんだって'],
+   [r.intensity>.5,'tanaka','neutral','最近、空がかすんで見えるのう'],
+   [r.priceIdx<.9,'sato','happy','電気代が安くて助かるよ'],
+   [ev.pic==='dc','yamada','happy','AIの会社が来て、町に仕事が増えた！'],
+   [p.social<35,'sato','angry','市長、ちゃんと考えてるの？'],
+   [true,'suzuki','happy','今年もちゃんと電気が使えた。ありがとう！'],
+   [true,'haruka','neutral','電気って、どこから来てるんだろう？']];
+  for(const [ok,who,md,txt] of rules){if(ok&&!used.has(who)&&out.length<2){used.add(who);out.push([who,md,txt])}}
+  return out.map(([who,md,txt])=>`<div class="voice">${face(who,md)}<div class="bub"><small>${PPL[who][0]}（${PPL[who][1]}）</small>${txt}</div></div>`).join('');
+}
+
+/* ---- 画面の共通部品 ---- */
+function top(){const p=G&&G.cur!=null?G.ps[G.cur]:null;
+  $('#sTeam').innerHTML=G?`<span>チーム</span><strong>${esc(G.team)}</strong>`:'';
+  $('#sYear').innerHTML=G&&G.t!=null?`<span>${G.t+1}/5ターン</span><strong>${YEARS[G.t]}年</strong>`:'';
+  $('#sMoney').innerHTML=p?`<span>${esc(p.name)}市長</span><strong>${yen(p.money)}</strong>`:''}
+function show(h){stage.innerHTML=h;top();window.scrollTo({top:0})}
+const stage=$('#stage');
+function mayorTag(p,i){return `<span class="mayor" style="--mc:${MC[i%MC.length]}">${esc(p.name)}市長</span>`}
+const MC=['#e8251a','#2f80ed','#2fae6a','#f08a00','#8a63d2'];
+function popBox(p,prev){const d=p.pop-prev,n=Math.min(20,Math.max(1,Math.round(p.pop/10000)));
+  const ppl=Array.from({length:n},(_,k)=>`<svg viewBox="0 0 20 28" class="pp" style="animation-delay:${k*.04}s"><circle cx="10" cy="7" r="6" fill="${d>=0?'#2fae6a':'#c0170e'}"/><path d="M2 28 Q2 15 10 15 Q18 15 18 28 Z" fill="${d>=0?'#2fae6a':'#c0170e'}"/></svg>`).join('');
+  return `<div class="panel popb"><div class="row" style="justify-content:space-between"><span><small class="small">人口</small><br><b style="font-size:26px">${man(p.pop)}</b> <b style="color:${d>=0?'#0b7a43':'#c0170e'}">（${d>=0?'+':'−'}${Math.abs(d).toLocaleString('ja-JP')}人）</b></span><span class="small" style="max-width:15em">市民満足度が高いと人が集まり、低いと出ていく。人口が多いほど税収アップ！</span></div><div class="ppl">${ppl}</div></div>`}
+function statRow(p,extra=''){const e=RANKS(envScore(p)),s=RANKS(p.social);
+  return `<div class="stats"><div class="st"><small>経済面（市のお金）</small><b>${yen(p.money)}</b>${extra}</div><div class="st"><small>環境面</small>${chip(e,1)}</div><div class="st"><small>社会面（満足度）</small>${chip(s,1)}<div class="gb"><i style="width:${p.social}%;background:${RCOL[s]}"></i></div></div></div>`}
+
+/* ---- スタート ---- */
+function newGame(){
+  const names=[...document.querySelectorAll('.mname')].map((el,i)=>el.value.trim()||`${i+1}番`);
+  rnd=Math.random;const deck=TRK.slice().sort(()=>Math.random()-.5);
+  G={team:$('#team').value.trim()||'チーム',t:null,cur:0,ps:names.map((n,k)=>({name:n,trait:deck[k],money:START_MONEY,own:{},social:60,pop:100000,ints:[],hist:[]}))};
+  traitDraw(0);
+}
+
+/* ---- ① 発電所を建てる ---- */
+const RE_COST=1.5, DEMO=30, RE_SOC=10; /* 作りかえの犠牲：建設費1.5倍・取りこわし1基30億円・満足度−10 */
+function build(i,re=false){
+  G.cur=i;const p=G.ps[i];p.cart=re?{...p.own}:{};
+  const budget=re?p.money:START_MONEY+(trOf(p).budget||0),tt=re?G.t:0;
+  const changed=()=>P.some(q=>(p.cart[q.id]||0)!==(re?own(p,q.id):0));
+  const spent=()=>P.reduce((a,q)=>{const d=(p.cart[q.id]||0)-(re?own(p,q.id):0);return a+(d>0?d*costOfQ(q,p)*(re?RE_COST:1):re?-d*DEMO:0)},0);
   const draw=()=>{
-    const yr=YEARS[S.t];
-    const runCost=p=>p.fuel?p.fc*(S.price[p.fuel]||1)+p.co2*S.carbon:(p.fc||0)+(p.m||0);
-    const cards=P.map(p=>{
-      const lock=p.unlock&&p.unlock>yr,c=S.cart[p.id]||0;
+    const left=budget-spent(),info=planInfo(p.cart,tt,p.trait),dem=Math.round(DEMAND[tt]*(trOf(p).dem||1));
+    const cards=P.map(q=>{const c=p.cart[q.id]||0;
       const bar=(v,col)=>`<span class="b"><i style="width:${Math.min(100,v*100)}%;background:${col}"></i></span>`;
-      return `<article class="card ${lock?'lock':''} ${c?'on':''}"><div class="ill"><img src="img/${p.id}.jpg" alt="${p.name}の写真（イメージ）" loading="lazy"><span class="ai">イメージ（AI生成）</span></div><div class="bd">
-       <h3>${p.name}</h3><div class="badges">${p.b.map(([k,t])=>`<span class="bdg ${k}">${t}</span>`).join('')}</div><p>${p.say}</p>
-       <div class="bars"><span>つくる電気</span>${bar(p.out/10,'#ffc928')}<span>CO2</span>${bar(p.co2/8,'#7d7d7d')}<span>毎年のお金</span>${bar(runCost(p)/12,'#e8251a')}</div>
-       ${lock?`<p><b>${p.unlock}年から建てられます</b></p>`:`<div class="ctl"><button data-m="${p.id}" aria-label="${p.name}をへらす">−</button><span class="n" style="color:${c<0?'var(--red)':'inherit'}">${c>0?'+'+c:c}</span><button data-p="${p.id}" aria-label="${p.name}を建てる">＋</button><span class="price">建てるお金<br><b>${costOf(p)}</b><br>いま ${cnt(p.id)}つ</span></div>`}
-      </div></article>`}).join('');
-    const after={...S.own};for(const id in S.cart)after[id]=(after[id]||0)+S.cart[id];
-    let st=0,va=0;for(const p of P){const n=after[p.id]||0;if(p.v==='sun'||p.v==='wind')va+=p.out*n;else st+=p.out*n}
-    const dem=demand(),tot=st+va,left=S.money-spent(),max=Math.max(tot,dem)*1.15;
-    const shown=P.filter(p=>p.out&&after[p.id]>0);
-    const mix=shown.map(p=>`<i title="${p.name}" style="width:${p.out*after[p.id]/tot*100}%;background:${p.col}"></i>`).join('');
-    const lg=shown.map(p=>`<span><span class="chip" style="background:${p.col}"></span>${p.name.replace('ペロブスカイト太陽電池','ペロブスカイト')}</span>`).join('');
-    const allow=(.3+.06*(after.bat||0)+S.grid)*dem;
+      return `<article class="card ${c?'on':''}"><div class="ill"><img src="img/${q.id}.jpg" alt="${q.name}の写真（イメージ）" loading="lazy"><span class="ai">イメージ（AI生成）</span></div><div class="bd">
+        <h3>${q.name}</h3><div class="badges">${q.b.map(([k,tx])=>`<span class="bdg ${k}">${tx}</span>`).join('')}</div><p>${q.say}</p>
+        <div class="bars"><span>つくる電気</span>${bar((q.out||0)/12,'#ffc928')}<span>CO2</span>${bar(q.co2/.8,'#7d7d7d')}<span>毎年のお金</span>${bar(q.run/2,'#e8251a')}</div>
+        <div class="ctl"><button data-m="${q.id}" aria-label="${q.name}をへらす">−</button><span class="n">${c}</span><button data-p="${q.id}" aria-label="${q.name}を建てる">＋</button><span class="price">${re?`建てる <b style="font-size:16px;white-space:nowrap">${Math.round(costOfQ(q,p)*RE_COST)}億</b><br>こわす ${DEMO}億<br>いま ${own(p,q.id)}つ`:`建てるお金<br><b>${costOfQ(q,p)}億</b>${maxOf(q,p)?`<br>${maxOf(q,p)}つまで`:''}`}</span></div></div></article>`}).join('');
+    const mx=Math.max(info.st+info.va+60,dem)*1.1;const shown=P.filter(q=>q.out&&p.cart[q.id]);const tot=shown.reduce((a,q)=>a+q.out*p.cart[q.id],0)||1;
+    const thermal=['coal','lng','oil'].reduce((a,k)=>a+(p.cart[k]||0)*PM[k].out,0);
+    const capOK=info.short===0;
     $('#bwrap').innerHTML=`<div class="cards">${cards}</div>
-    <aside class="side panel"><h2 style="font-size:22px">きみの計画</h2>
-     <div class="kv"><span>のこりのお金</span><b style="color:${left<0?'var(--red)':'inherit'};font-size:22px">${fmt(left)}</b></div>
-     <p class="small" style="margin:10px 0 4px">つくれる電気（黒い線＝使う電気）</p>
-     <div class="cap"><i style="width:${st/max*100}%;background:#4b8bbe"></i><i style="width:${va/max*100}%;background:#ffc928"></i><em style="left:${dem/max*100}%"></em></div>
-     <div class="legend" style="margin-top:4px"><span><span class="chip" style="background:#4b8bbe"></span>いつでも発電</span><span><span class="chip" style="background:#ffc928"></span>天気しだい</span></div>
-     ${tot<dem*1.08?`<div class="warn">電気がぎりぎり！停電するかも。</div>`:`<div class="good">電気は足りそう。</div>`}
-     ${va>allow?`<div class="warn">太陽光・風力が多すぎて、晴れの日は電気が余ってムダになるかも。蓄電池があるといいよ。</div>`:''}
-     <p class="small" style="margin:10px 0 0">電気をつくる発電所の割合</p><div class="mix">${mix}</div><div class="legend">${lg}</div>
-     <p class="small">「−」を押すと、いまある発電所をやめる（1つ5）こともできます。</p>
-     <button class="go" id="bDecide" style="width:100%" ${left<0?'disabled':''}>これで決定！</button></aside>`;
+     <aside class="side panel"><div style="margin-bottom:6px">${mayorTag(p,i)} ${trTag(p)}</div><p class="small" style="margin:0 0 6px">○ ${trOf(p).good||''}<br>△ ${trOf(p).bad||''}</p><h2 style="font-size:22px">市の発電計画</h2>
+      <div class="kv"><span>のこりのお金</span><b style="font-size:22px">${yen(left)}</b></div>
+      <p class="small" style="margin:10px 0 4px">つくれる電気（黒い線＝市で使う電気 ${dem}）</p>
+      <div class="cap"><i style="width:${(info.st+thermal)/mx*100}%;background:#4b8bbe"></i><i style="width:${(own({own:p.cart},'pv')*3+own({own:p.cart},'wind')*3)*.9/mx*100}%;background:#ffc928"></i><em style="left:${dem/mx*100}%"></em></div>
+      <div class="legend" style="margin-top:4px"><span><span class="chip" style="background:#4b8bbe"></span>いつでも発電</span><span><span class="chip" style="background:#ffc928"></span>天気しだい</span></div>
+      ${capOK?`<div class="good">電気は足りそう。</div>`:`<div class="warn">このままだと停電！発電所が足りません。</div>`}
+      <div class="kv"><span>電気のもうけ（予想）</span><b>${sgn(info.profit)}億円</b></div><div class="kv"><span>税収（10万人）</span><b>+${Math.round(100*(trOf(p).tax||1))}億円</b></div>
+      <div class="kv"><span>CO2（予想）</span><b>${chip(RANKS(clamp(100-info.int*120)))}</b></div>
+      <div class="mix">${shown.map(q=>`<i style="width:${q.out*p.cart[q.id]/tot*100}%;background:${q.col}"></i>`).join('')}</div>
+      <div class="legend">${shown.map(q=>`<span><span class="chip" style="background:${q.col}"></span>${q.name}×${p.cart[q.id]}</span>`).join('')}</div>
+      ${re?`<div class="warn"><b>作りかえの犠牲</b><br>・新しく建てる発電所は建設費が${RE_COST}倍<br>・取りこわしは1基${DEMO}億円（お金はもどらない）<br>・工事への不満で市民満足度 −${RE_SOC}<br>${changed()?`<b>いまの計画：${yen(spent())}をはらい、満足度 −${RE_SOC}</b>`:'まだ何も変えていません'}</div>
+      <button class="go" id="bDecide" style="width:100%">${changed()?'この内容で作りかえる！':'作りかえずにもどる'}</button><button id="bCancel" style="width:100%;margin-top:8px">やめる（もどる）</button>`
+      :`<p class="small">建てた発電所は、このあと基本的に変えられません（2ターン目からは、犠牲をはらえば作りかえOK）。カードの「プラス・マイナス」は、この組み合わせで決まります。</p>
+      <button class="go" id="bDecide" style="width:100%">これで決定！</button>`}</aside>`;
   };
-  show(`<h2 style="font-size:28px;margin-bottom:4px">${YEARS[S.t]}年　どの発電所を建てる？</h2><p class="small" style="margin:0 0 12px">「＋」で建てる、「−」でやめる。のこりのお金を見ながら考えよう。</p><div class="build" id="bwrap"></div>`);
+  show(re?`<h2 style="font-size:28px;margin-bottom:4px">${mayorTag(p,i)}　発電所を作りかえる</h2><p class="small" style="margin:0 0 12px">いまの市のお金は${yen(p.money)}。「＋」で建てる（1.5倍）、「−」で取りこわす（1基${DEMO}億円）。工事をすると市民満足度が下がります。</p><div class="build" id="bwrap"></div>`
+   :`<h2 style="font-size:28px;margin-bottom:4px">${mayorTag(p,i)}　発電所を建てよう</h2><p class="small" style="margin:0 0 12px">予算は${yen(START_MONEY+(trOf(p).budget||0))}。市で使う電気（${Math.round(DEMAND[0]*(trOf(p).dem||1))}）をまかなえるように組み合わせよう。${G.ps.length>1?'ほかの人は画面を見ないでね！':''}</p><div class="build" id="bwrap"></div>`);
   draw();
   $('#bwrap').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.id==='bDecide'){decide();return}
-    const id=b.dataset.p||b.dataset.m;if(!id)return;const p=PM[id],c=S.cart[id]||0;
-    if(b.dataset.p){if(p.max&&cnt(id)+c+1>p.max){flash(b,`${p.max}つまで`);return}if(S.money-spent()-costOf(p)<0){flash(b,'お金が足りない');return}S.cart[id]=c+1}
-    else{if(c<=-cnt(id))return;S.cart[id]=c-1}
+    if(b.id==='bCancel'){delete p.cart;pick(i);return}
+    if(b.id==='bDecide'&&re){
+      if(changed()){p.money-=spent();p.own=Object.fromEntries(Object.entries(p.cart).filter(([,n])=>n>0));p.social=clamp(p.social-RE_SOC);p.reTurn=G.t;p.rebuilds=(p.rebuilds||0)+1}
+      delete p.cart;pick(i);return}
+    if(b.id==='bDecide'){
+      if(planInfo(p.cart,0,p.trait).short>0&&!b.dataset.ok){b.dataset.ok=1;b.textContent='停電するかも。それでも決定？';return}
+      p.own={...p.cart};p.money=budget-spent();p.plan=planInfo(p.own,0,p.trait);delete p.cart;
+      if(i+1<G.ps.length)handoff(`次は ${esc(G.ps[i+1].name)} 市長の番です`,'市の特徴カードを引く',()=>traitDraw(i+1));else turnIntro(0);return}
+    const id=b.dataset.p||b.dataset.m;if(!id)return;const q=PM[id],c=p.cart[id]||0;
+    if(b.dataset.p){const mx=maxOf(q,p);if(mx&&c+1>mx)return flash(b,`${mx}つまで`);const add=re&&c>=own(p,id)?costOfQ(q,p)*RE_COST:re?-DEMO:costOfQ(q,p);if(budget-spent()-add<0)return flash(b,'お金が足りない');p.cart[id]=c+1}
+    else if(c>0){if(re&&c<=own(p,id)&&budget-spent()-DEMO<0)return flash(b,'お金が足りない');p.cart[id]=c-1}
     draw()};
 }
-function flash(b,msg){const s=b.closest('.ctl')?.querySelector('.price');if(s){const o=s.innerHTML;s.innerHTML=`<b style="color:var(--red);font-size:15px">${msg}</b>`;setTimeout(()=>{if(s.isConnected)s.innerHTML=o},1200)}}
-function decide(){for(const id in S.cart){const c=S.cart[id];if(c>0)S.money-=c*costOf(PM[id]);else if(c<0)S.money+=c*5;S.own[id]=cnt(id)+c}news()}
+function traitDraw(i){
+  G.cur=i;const p=G.ps[i],tr=TR[p.trait];
+  show(`<h2 style="font-size:28px;margin-bottom:4px">${mayorTag(p,i)}　あなたの市は…？</h2><p class="small" style="margin:0 0 12px">市の特徴カードを1枚引こう。土地の特徴に合わせて発電所を選ぶのが勝つコツ！</p>
+   <div class="trwrap"><div class="slot"><div class="rays"></div><button class="ev" aria-label="市の特徴カードを引く"><div class="face back">${EMB}<b style="font-size:24px">市の特徴</b><div class="tap">タップして引く</div></div>
+   <div class="face front"><span class="rank light">★ 市の特徴</span><div class="epic"><img src="img/${tr.pic}.jpg" alt=""></div><div class="tx"><h3 style="font-size:28px">${tr.name}</h3><div class="good">○ ${tr.good}</div><div class="warn">△ ${tr.bad}</div></div></div></button></div>
+   <div id="after"></div></div>`);
+  const btn=stage.querySelector('.ev');
+  btn.onclick=()=>gacha(btn,{rank:'light'},()=>{$('#after').innerHTML=`<div class="panel"><p style="margin:0 0 10px">${mayorTag(p,i)}は <b style="font-size:22px">${tr.name}</b> の市長になった！</p><button class="go" id="bGo">この市の発電所を建てる →</button></div>`;$('#bGo').onclick=()=>build(i)});
+}
+function handoff(msg,btn,fn){show(`<section class="hand panel"><div class="small">交代</div><h2>${msg}</h2><p>Chromebookを渡してね。</p><button class="go" id="bGo">${btn} →</button></section>`);$('#bGo').onclick=fn}
 
-const pick=a=>a[Math.floor(rnd()*a.length)];
-function news(){
-  const w=pick(W),d=pick(D);
-  const m={dem:1,sun:.88+rnd()*.14,wind:.8+rnd()*.25,water:.92+rnd()*.1,nucStop:false,tStop:0,imp:0,choices:[]};
-  w.f(S,m);d.f(S,m);
-  const card=(c,k)=>{const r=RANK[c.pic]||'normal';return `<div class="slot"><div class="rays"></div><button class="ev" aria-label="${k}のカードをめくる"><div class="face back">${EMB}<div style="color:#b9cbd9;margin-top:8px">ニュース速報</div><b>${k}</b><div class="tap">タップしてめくる</div></div>
-   <div class="face front"><span class="rank ${r}">${RLAB[r]}</span><div class="epic">${c.pic==='strait'?svg(EPIC.strait(),'0 0 160 110',c.t):`<img src="img/${c.pic}.jpg" alt="${c.t}のイメージ写真"><span class="ai">イメージ（AI生成）</span>`}</div><div class="tx"><span class="tag ${c.r?'real':''}">${c.tag}</span><h3>${c.t}</h3><p>${c.x}</p><div class="eff">→ ${c.e}</div></div></div></button></div>`};
-  show(`<h2 style="font-size:28px;margin-bottom:4px">${YEARS[S.t]}年　ニュース速報！</h2><p class="small" style="margin:0 0 14px">2枚ともめくろう。カードには<b style="color:#c08a00">光</b>・ふつう・<b style="color:#6a2bb0">闇</b>のランクがあります。<span style="color:var(--red);font-weight:700">赤いラベル</span>は本当に起きた（起きている）できごとです。</p>
-   <div class="evs">${card(w,'世界のニュース')}${card(d,'日本のニュース')}</div>
-   <div class="dec" id="dec" hidden></div>
-   <div class="row" style="margin-top:18px;justify-content:flex-end"><span class="small" id="decHint"></span><button class="go" id="bRes" disabled>町のようすを見る →</button></div>`);
-  const qs=[w,d].filter(c=>KIND[c.pic]),sel={};
-  const check=()=>{const open=stage.querySelectorAll('.ev.open').length===2,done=qs.every((c,i)=>sel[i]!==undefined);
-    $('#bRes').disabled=!(open&&done);$('#decHint').textContent=open&&!done?'「どうする？」をえらんでね　':''};
-  const drawDec=()=>{if(!qs.length)return;const el=$('#dec');el.hidden=false;
-    el.innerHTML=`<h3>大臣、どうする？</h3><p class="small" style="margin:0 0 10px">班で話し合って、1つえらぼう。正解はありません。</p>`+qs.map((c,i)=>`<div class="q"><b style="font-size:17px">「${c.t}」</b><div class="opts" style="margin-top:8px">${CH[KIND[c.pic]].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}" aria-pressed="${sel[i]===j}"><b>${o.t}</b><span>${o.d}</span></button>`).join('')}</div></div>`).join('')};
-  const evc=[w,d];stage.querySelectorAll('.ev').forEach((b,i)=>b.onclick=()=>gacha(b,evc[i],()=>{if(stage.querySelectorAll('.ev.open').length===2){drawDec();setTimeout(()=>{const el=$('#dec');if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth',block:'start'})},900)}check()}));
-  $('#dec').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;sel[b.dataset.q]=Number(b.dataset.o);drawDec();check()};
-  $('#bRes').onclick=()=>{qs.forEach((c,i)=>{const o=CH[KIND[c.pic]][sel[i]];o.f(S,m);if(o.v)m.choices.push(o.v)});S.mood=clamp(S.mood);result(m,w,d)};
+/* ---- ② ターンのはじめ ---- */
+function turnIntro(t){
+  G.t=t;G.cur=null;const yr=YEARS[t];
+  const story=['中東で戦争が起き、ホルムズ海峡が封鎖。燃料の値段が上がっています。それぞれの市長は、自分の発電所で乗りきれるか？','AIのデータセンターや電気自動車で、使う電気が増えてきました。','世界の情勢は、まだまだ不安定。どんなカードが出るか…','2040年まであと少し。ここで差をつけよう！','いよいよ最終ターン。最優秀市長は誰だ！？'][t];
+  show(`<section class="intro">${t===0?svg(EPIC.strait(),'0 0 160 110','中東から日本へ向かう船が海峡で止められている地図'):''}<div><div class="small">第${t+1}ターン</div><div class="year">${yr}年</div><p class="say">${story}</p><p>市で使う電気：<b>${DEMAND[t]}</b></p>
+   <p class="small">${t>=1?'カードをえらぶ前に、犠牲をはらって発電所を作りかえることもできます。':''}1人ずつ、4枚の伏せカードから1枚をえらびます。同じカードでも、建てた発電所によって<b style="color:#c08a00">プラス（光）</b>にも<b style="color:#6a2bb0">マイナス（闇）</b>にもなります。</p>
+   <button class="go" id="bGo">${esc(G.ps[0].name)}市長からカードをえらぶ →</button></div></section>`);
+  $('#bGo').onclick=()=>pick(0);
 }
 
-function simulate(m){
-  const dem=demand()*m.dem;
-  let st=0,va=0,nucOut=0,maint=0,nucStopped=0,bioFuel=0;
-  for(const p of P){const n=cnt(p.id);if(!n||p.fuel&&p.id!=='bio')continue;maint+=n*(p.m||0);
-    if(p.id==='nuc'){if(m.nucStop){nucStopped+=n*p.out;continue}nucOut+=n*p.out;st+=n*p.out;maint+=n*p.fc}
-    else if(p.v==='sun')va+=n*p.out*m.sun;else if(p.v==='wind')va+=n*p.out*m.wind;
-    else if(p.v==='water')st+=n*p.out*m.water;else if(p.id==='bio'){st+=n*p.out;bioFuel+=n*p.fc*S.price.bio}else st+=n*p.out}
-  const imp=m.imp||0;st+=imp;
-  const allow=(.3+.06*cnt('bat')+S.grid)*dem;
-  let vaUse=Math.min(va,allow),curt=va-vaUse;
-  if(st+vaUse>dem){const cut=Math.min(st+vaUse-dem,vaUse);vaUse-=cut;curt+=cut}
-  let need=Math.max(0,dem-st-vaUse),stop=m.tStop,fuelCost=0,co2=0,thAvail=0;const used={};
-  const th=P.filter(p=>p.fuel&&p.id!=='bio'&&cnt(p.id)).map(p=>({p,n:cnt(p.id),mc:(p.fc*S.price[p.fuel]+p.co2*S.carbon)/p.out})).sort((a,b)=>a.mc-b.mc);
-  for(const id of ['oil','coal','lng','h2']){const u=th.find(x=>x.p.id===id);while(u&&stop>0&&u.n>0){u.n--;stop--}}
-  for(const u of th){const c=u.n*u.p.out;thAvail+=c;const g=Math.min(c,need);need-=g;if(g>0){used[u.p.id]=g;fuelCost+=g/u.p.out*u.p.fc*S.price[u.p.fuel];co2+=g/u.p.out*u.p.co2}}
-  const short=need,served=dem-short,carbonCost=co2*S.carbon,op=fuelCost+maint+bioFuel+carbonCost;
-  const reserve=(st+vaUse+thAvail+cnt('bat')*3)/dem-1,self=Math.max(0,st-imp+vaUse)/served;
-  const adeq=short>0?Math.max(0,60-short/dem*400):reserve>=.08?100:80+250*Math.max(0,reserve);
-  const stab=clamp(.7*adeq+.3*Math.min(100,self*170));
-  let econ=clamp(130-60*(op/dem/.5));if(S.money-op<0)econ=clamp(econ-15);
-  const env=clamp(100-co2/dem*190), safe=clamp(100-nucOut/dem*70-(short>0?10:0));
-  const mix={};for(const p of P){if(!cnt(p.id)||!p.out)continue;let v=0;
-    if(p.fuel&&p.id!=='bio')v=used[p.id]||0;else if(p.id==='nuc')v=m.nucStop?0:cnt(p.id)*p.out;
-    else if(p.v==='sun'||p.v==='wind'){const raw=cnt(p.id)*p.out*(p.v==='sun'?m.sun:m.wind);v=va?raw*vaUse/va:0}
-    else if(p.v==='water')v=cnt(p.id)*p.out*m.water;else v=cnt(p.id)*p.out;if(v>0)mix[p.id]=v}
-  const sc={safe,stab,econ,env};sc.total=Math.round((safe+stab+econ+env)/4);
-  return {dem,short,curt,op,fuelCost,carbonCost,co2,self,reserve,nucStopped,mix,sc,served,thUsed:used,imp}
+/* ---- ③ カードをえらぶ ---- */
+function pick(i){
+  G.cur=i;const p=G.ps[i],t=G.t;
+  const pool=EV.slice(),hand=[];for(let k=0;k<4;k++)hand.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);
+  const res=hand.map(ev=>applyCard(p,t,ev));
+  const cardH=(ev,k)=>{const rs=res[k],r=rs.rank;
+    const eff=`<div class="effs"><span style="color:${rs.d.money>=0?'#0b7a43':'#c0170e'}">お金 ${sgn(rs.d.money)}億</span><span style="color:${rs.d.soc>=0?'#0b7a43':'#c0170e'}">満足度 ${sgn(rs.d.soc/2)}</span><span style="color:${rs.d.co2<=0?'#0b7a43':'#c0170e'}">CO2 ${sgn(rs.d.co2)}</span></div>`;
+    return `<div class="slot"><div class="rays"></div><button class="ev" data-k="${k}" aria-label="${k+1}枚目のカードをえらぶ"><div class="face back">${EMB}<b style="font-size:26px">？</b><div class="tap">えらぶ</div></div>
+     <div class="face front"><span class="rank ${r}">${RLAB[r]}</span><div class="epic">${`<img src="img/${ev.pic==='strait'?'peace':ev.pic}.jpg" alt="">`}</div><div class="tx"><span class="tag ${ev.r?'real':''}">${ev.tag}</span><h3>${ev.t}</h3><p>${ev.x}</p>${eff}</div></div></button></div>`};
+  const canRe=t>=1&&p.reTurn!==t;
+  show(`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 style="font-size:28px;margin-bottom:4px">${mayorTag(p,i)}　運命のカードをえらべ！</h2><p class="small" style="margin:0 0 12px">4枚のうち1枚だけ。光が出るか、闇が出るか…${p.reTurn===t?'　<b>（このターンは作りかえ済み）</b>':''}</p></div>
+   ${canRe?`<button id="bRe" class="rebtn">発電所を作りかえる<small>犠牲あり：建設費1.5倍・満足度−${RE_SOC}</small></button>`:''}</div>
+   <div class="mini">${trTag(p)}　いまの発電所：${P.filter(q=>own(p,q.id)).map(q=>`<span><span class="chip" style="background:${q.col}"></span>${q.name}×${own(p,q.id)}</span>`).join('')}　｜　市のお金 ${yen(p.money)}　｜　満足度 ${chip(RANKS(p.social))}</div>
+   <div class="evs4">${hand.map(cardH).join('')}</div><div id="after"></div>`);
+  let chosen=null;
+  if(canRe)$('#bRe').onclick=()=>build(i,true);
+  stage.querySelectorAll('.ev').forEach(btn=>btn.onclick=()=>{
+    if(chosen!==null)return;chosen=+btn.dataset.k;const rb=$('#bRe');if(rb)rb.remove();const ev=hand[chosen],rs=res[chosen];
+    stage.querySelectorAll('.ev').forEach(b=>{if(b!==btn)b.parentElement.classList.add('notme')});
+    gacha(btn,{...ev,rank:rs.rank},async()=>{
+      await wait(500);
+      stage.querySelectorAll('.ev').forEach(b=>{if(b!==btn){b.classList.add('open');b.parentElement.classList.add('done','other','r-'+res[+b.dataset.k].rank)}});
+      // 反映
+      const before={money:p.money,social:p.social,pop:p.pop};
+      const tax=taxOf(p);
+      p.social=clamp(p.social*.5+rs.r.soc*.5);p.ints.push(rs.r.intensity);
+      const er=RANKS(envScore(p)),bonus=(ENV_BONUS[er]||0)*(trOf(p).envMul||1);if(trOf(p).envMul&&er==='D')p.social=clamp(p.social-6);
+      p.money+=rs.r.profit+tax+bonus;
+      const rate=(p.social-55)/300+(er==='S'?.02:er==='A'?.01:0);
+      p.pop=Math.max(20000,Math.round(p.pop*(1+rate)/100)*100);
+      const ex={tax,bonus,er,rate};
+      p.hist.push({t,ev:ev.t,rank:rs.rank,profit:rs.r.profit,soc:rs.r.soc,short:rs.r.short,tax,bonus,pop:p.pop});
+      $('#after').innerHTML=`<div class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><b style="font-size:20px">「${ev.t}」</b><div class="small">ほかのカードは、選ばなかった運命です。</div></div><button class="go" id="bRes">${esc(p.name)}市長の市のようす →</button></div></div>`;
+      $('#bRes').onclick=()=>cityResult(i,ev,rs,before,ex);
+      setTimeout(()=>{const a=$('#after');if(a)a.scrollIntoView({behavior:'smooth',block:'end'})},300);
+    });
+  });
 }
-const NAMES={safe:'安全',stab:'電気がとどく',econ:'お金',env:'地球にやさしい'};
-const COLS={safe:'#8a63d2',stab:'#2f80ed',econ:'#f08a00',env:'#2fae6a'};
-function result(m,w,d){
-  const r=simulate(m);S.money-=r.op;
-  S.mood=clamp(S.mood+(r.short>0?-15:2)+(r.sc.econ<50?-6:r.sc.econ>=75?3:0)+(r.sc.env>=70?3:r.sc.env<35?-3:0)+(S.money<0?-8:0));
-  S.hist.push({y:YEARS[S.t],...r.sc,mood:S.mood,mix:r.mix,self:r.self,ev:[w.t,d.t],ch:m.choices.slice()});
-  const prev=S.hist[S.hist.length-2];
-  const meters=Object.keys(NAMES).map(k=>{const v=r.sc[k],dv=prev?v-prev[k]:null;return `<div class="meter"><div style="font-weight:700">${NAMES[k]}</div><div class="g" style="color:${COLS[k]}">${grade(v)}</div><div class="gb"><i style="width:${v}%;background:${COLS[k]}"></i></div><div class="d">${v}点${dv!==null?`（${dv>=0?'+':''}${dv}）`:''}</div></div>`}).join('');
+
+/* ---- ④ 市のようす ---- */
+function cityResult(i,ev,rs,before,ex){
+  const p=G.ps[i],r=rs.r,last=i+1>=G.ps.length;
+  const ownMap=Object.fromEntries(Object.keys(r.used).map(k=>[k,1]).concat(['nuc','pv','wind'].filter(k=>own(p,k)).map(k=>[k,1])));
   const notes=[];
-  if(r.short>0)notes.push(['warn',`<b>停電が起きた！</b>電気が足りず、町の一部が真っ暗に。発電所に「よゆう」が必要です。`]);
-  else if(r.reserve<.08)notes.push(['warn','ギリギリセーフ！あと少しで停電でした。']);
-  if(r.curt>.5)notes.push(['warn','太陽光・風力の電気が<b>余って捨てることに</b>。蓄電池があればためておけたのに…']);
-  if(r.nucStopped)notes.push(['warn','地震で原子力発電所が止まりました。']);
-  if(r.fuelCost>40)notes.push(['warn','燃料代がとても高くつきました。外国の燃料にたよっているからです。']);
-  if(r.co2/r.dem>.3)notes.push(['warn','CO2がたくさん出て、空がにごっています。']);
-  if(S.money<0)notes.push(['warn','お金が赤字になりました！']);
-  if(r.imp)notes.push(['good','となりの地域から電気を買って、たりない分をおぎないました。']);
-  if(r.self>=.4)notes.push(['good','国内でつくる電気が多く、世界のニュースに強い国になってきました。']);
-  if(!notes.length)notes.push(['good','トラブルなく、町に電気をとどけられました！']);
-  const tot=Object.values(r.mix).reduce((a,b)=>a+b,0)||1,shown=P.filter(p=>r.mix[p.id]);
-  const last=S.t===4;
-  show(`<h2 style="font-size:28px;margin-bottom:12px">${YEARS[S.t]}年　町のようす</h2>
-  <div class="res"><div class="panel">${town({lit:r.served/r.dem,co2:r.co2/r.dem,sunF:m.sun,own:Object.fromEntries(Object.entries(r.thUsed).map(([k])=>[k,1]).concat(P.filter(p=>!p.fuel&&cnt(p.id)).map(p=>[p.id,1]))),short:r.short>0})}
-   <p class="small" style="margin:10px 0 0">この年に使った電気をつくった発電所</p><div class="mix">${shown.map(p=>`<i style="width:${r.mix[p.id]/tot*100}%;background:${p.col}"></i>`).join('')}</div>
-   <div class="legend">${shown.map(p=>`<span><span class="chip" style="background:${p.col}"></span>${p.name.replace('ペロブスカイト太陽電池','ペロブスカイト')} ${Math.round(r.mix[p.id]/tot*100)}%</span>`).join('')}</div></div>
-  <div><div class="meters">${meters}</div><div class="panel" style="margin-top:14px"><h3 style="font-size:19px;margin:0 0 4px">町の人の声</h3>${moodBar(S.mood)}<div class="voices">${voices(r,m)}</div>${notes.map(([c,t])=>`<div class="${c}">${t}</div>`).join('')}
-   <div class="kv"><span>今年かかったお金</span><b>−${fmt(r.op)}</b></div><div class="kv"><span>のこりのお金</span><b>${fmt(S.money)}</b></div>
-   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="go" id="bNext">${last?'さいごの結果へ →':'次の年へ →'}</button></div></div></div></div>`);
-  $('#bNext').onclick=()=>{if(last)final();else{S.t++;startTurn()}};
+  if(r.short>0)notes.push(['warn','<b>停電が起きた！</b>市の一部が真っ暗に。']);
+  if(r.rows.includes('nucstop'))notes.push(['warn','地震で原子力発電所が止まりました。']);
+  if(r.rows.includes('batsave'))notes.push(['good','蓄電池のおかげで停電をふせげました。']);
+  if(r.curt>3)notes.push(['warn','太陽光・風力の電気が余って、捨てることに。']);
+  if(!notes.length)notes.push(['good','市のすみずみまで電気をとどけられました。']);
+  show(`<h2 style="font-size:28px;margin-bottom:12px">${mayorTag(p,i)}の市 ${trTag(p)}　${YEARS[G.t]}年</h2>
+  <div class="res"><div class="panel">${town({lit:r.served/r.dem,co2:r.intensity,sunF:rs.m.sun,own:ownMap,short:r.short>0})}
+    <h3 style="font-size:18px;margin:10px 0 0">今年の市のお金</h3>
+    <div class="kv"><span>電気を売ったお金</span><b>+${yen(r.rev)}</b></div>
+    <div class="kv"><span>燃料・維持費など</span><b>−${yen(r.cost)}</b></div>
+    ${rs.m.money?`<div class="kv"><span>カードによる出入り</span><b>${sgn(rs.m.money)}億円</b></div>`:''}
+    <div class="kv"><span>税収（人口${man(before.pop)}${trOf(p).tax?'・工業の市で1.5倍':''}）</span><b>+${yen(ex.tax)}</b></div>
+    ${ex.bonus?`<div class="kv bonus"><span>環境ボーナス（環境${ex.er}ランク${trOf(p).envMul?'・観光の市で2倍':''}）</span><b>+${yen(ex.bonus)}</b></div>`:`<div class="kv"><span class="small">環境がAランク以上なら、ボーナスがもらえる</span><b></b></div>`}
+    <div class="kv"><span><b>今年の収入の合計</b></span><b style="font-size:20px;color:${p.money-before.money>=0?'#0b7a43':'#c0170e'}">${sgn(p.money-before.money)}億円</b></div></div>
+  <div>${statRow(p,`<div class="d" style="color:${p.money-before.money>=0?'#0b7a43':'#c0170e'}">${sgn(p.money-before.money)}億円</div>`)}
+   ${popBox(p,before.pop)}
+   <div class="panel" style="margin-top:12px"><h3 style="font-size:19px;margin:0 0 6px">市民の声</h3><div class="voices">${cityVoices(p,rs,ev)}</div>${notes.map(([c,tx])=>`<div class="${c}">${tx}</div>`).join('')}
+   <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="go" id="bNext">${last?'このターンの順位へ →':`次は ${esc(G.ps[i+1].name)}市長 →`}</button></div></div></div></div>`);
+  $('#bNext').onclick=()=>{if(last)board();else handoff(`次は ${esc(G.ps[i+1].name)} 市長の番です`,'カードをえらぶ',()=>pick(i+1))};
 }
 
+/* ---- ⑤ ターンの順位 ---- */
+function rankList(){return G.ps.map((p,i)=>({p,i,tt:total(p)})).sort((a,b)=>b.tt-a.tt)}
+function board(){
+  G.cur=null;const L=rankList(),last=G.t===4;
+  show(`<h2 style="font-size:28px;margin-bottom:12px">${YEARS[G.t]}年　市長ランキング</h2>
+   <div class="panel"><table class="tbl"><thead><tr><th>順位</th><th>市長</th><th>市の特徴</th><th>経済面</th><th>環境面</th><th>社会面</th><th>人口</th><th>総合点</th></tr></thead><tbody>
+   ${L.map((x,n)=>`<tr><td><b>${n+1}位</b></td><td>${mayorTag(x.p,x.i)}</td><td>${trTag(x.p)}</td><td>${yen(x.p.money)}</td><td>${chip(RANKS(envScore(x.p)))}</td><td>${chip(RANKS(x.p.social))}</td><td>${man(x.p.pop)}</td><td><b>${x.tt}点</b></td></tr>`).join('')}
+   </tbody></table><p class="small">総合点＝経済・環境・社会の3つの平均（それぞれ100点満点）</p>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="bNext">${last?'最優秀市長の発表 →':`${YEARS[G.t+1]}年へ →`}</button></div></div>`);
+  $('#bNext').onclick=()=>{if(last)final();else turnIntro(G.t+1)};
+}
+
+/* ---- ⑥ 最終結果 ---- */
 function final(){
-  const H=S.hist,L=H[H.length-1],avg=Math.round(H.reduce((a,h)=>a+h.total,0)/H.length);
-  const total=Math.round(.5*L.total+.5*avg),g=grade(total);
-  const title={S:'エネルギーの未来をつくった国',A:'たのもしいエネルギー大国',B:'なんとか乗りこえた国',C:'エネルギーピンチの国'}[g];
-  const tot=Object.values(L.mix).reduce((a,b)=>a+b,0)||1,share=ids=>Math.round(ids.reduce((a,i)=>a+(L.mix[i]||0),0)/tot*100);
-  const cmp=[['再エネ（太陽光・風力など）',share(['pv','pero','wind','hydro','geo','bio']),40,50,'4〜5割'],['原子力',share(['nuc']),15,25,'2割ぐらい'],['火力',share(['lng','coal','oil','h2']),30,40,'3〜4割']];
-  show(`<section class="res"><div class="panel"><div class="small">${esc(S.team)} のさいごの結果</div><div class="row" style="gap:20px"><div class="grade">${g}</div><div><h2 style="font-size:28px">${title}</h2><div class="big">${total}点 / 100点</div>${S.code?`<div class="small">今日のコード ${S.code}</div>`:''}</div></div>
-   <div class="meters" style="margin-top:14px">${Object.keys(NAMES).map(k=>`<div class="meter"><div style="font-weight:700">${NAMES[k]}</div><div class="g" style="color:${COLS[k]}">${grade(L[k])}</div><div class="d">${L[k]}点</div></div>`).join('')}</div>
-   <div style="margin-top:12px">${moodBar(S.mood)}</div>
-   <h3 style="font-size:21px;margin-top:18px">国の2040年の目標とくらべよう</h3>
-   ${cmp.map(([n,v,lo,hi,t])=>`<div style="margin:10px 0"><div class="kv" style="border:0;padding:0"><span>${n}</span><b>きみ ${v}%　<span class="small">目標 ${t}</span> ${v>=lo&&v<=hi?'◎ ぴったり':''}</b></div><div class="cap" style="height:18px"><i style="width:${v}%;background:var(--red)"></i><em style="left:${lo}%;width:${hi-lo}%;background:transparent;border:3px solid #0b7a43;border-radius:4px;top:0;bottom:0"></em></div></div>`).join('')}
-   <p class="small">緑のはんい＝国の目標（第7次エネルギー基本計画）</p></div>
-  <div class="panel"><h3 style="font-size:21px">点数の移り変わり</h3><div class="fig" id="lc"><svg></svg></div>
-   <div class="legend" style="margin-top:6px">${Object.keys(NAMES).map(k=>`<span><span class="chip" style="background:${COLS[k]}"></span>${NAMES[k]}</span>`).join('')}</div>
-   <h3 style="font-size:21px;margin-top:16px">考えてみよう</h3><ol><li>きみの国の発電所の組み合わせの<b>よいところ</b>と<b>悪いところ</b>は？</li><li>中東で船が止まっても困らない国にするには、どうすればいい？</li><li>4つのうち、きみがいちばん大事にしたのはどれ？それはなぜ？</li></ol>
-   <p class="small" style="margin:4px 0">きみたちの決断：${H.map(h=>h.ch.length?`${h.y}年「${h.ch.join('・')}」`:'').filter(Boolean).join('／')||'なし'}</p>
-   <div class="row" style="justify-content:flex-end"><button id="bCopy">結果をコピー</button><button class="go" id="bAgain">もう一度あそぶ</button></div><p class="small" id="copied" style="text-align:right;margin:4px 0 0"></p></div></section>`);
-  const sum=`${S.team}｜${S.code?'コード'+S.code+'｜':''}総合${total}点（${g}）｜安全${grade(L.safe)} 電気がとどく${grade(L.stab)} お金${grade(L.econ)} 地球にやさしい${grade(L.env)}｜町の人の気持ち${S.mood}`;
-  $('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);$('#copied').textContent='コピーしました：'+sum}catch(e){$('#copied').textContent=sum}};
-  const sv=$('#lc svg');
-  const drawL=()=>{const w=sv.clientWidth,h=sv.clientHeight,pl=34,pr=14,pt=12,pb=28,x=i=>pl+(w-pl-pr)*i/4,y=v=>pt+(h-pt-pb)*(1-v/100);
-    let o=[0,50,100].map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".18"/><text x="${pl-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" opacity=".7">${v}</text>`).join('');
-    o+=YEARS.map((yr,i)=>`<text x="${x(i)}" y="${h-8}" font-size="12" text-anchor="middle" fill="currentColor" opacity=".7">${yr}</text>`).join('');
-    o+=Object.keys(NAMES).map(k=>`<polyline fill="none" stroke="${COLS[k]}" stroke-width="3" points="${H.map((hh,i)=>x(i)+','+y(hh[k])).join(' ')}"/>`+H.map((hh,i)=>`<circle cx="${x(i)}" cy="${y(hh[k])}" r="4" fill="${COLS[k]}"/>`).join('')).join('');
-    sv.innerHTML=o};
-  const ro=new ResizeObserver(drawL);ro.observe(sv);
+  G.cur=null;const L=rankList(),W0=L[0];
+  show(`<section class="winner panel"><div class="small">市民が選んだ 最優秀市長は…</div><h2 class="wname">${esc(W0.p.name)} 市長！</h2><div class="big">${W0.tt}点</div><div class="small">${TR[W0.p.trait].name}</div></section>
+   <div class="fcards">${L.map((x,n)=>{const p=x.p,shown=P.filter(q=>own(p,q.id));return `<div class="panel fc"><div class="row" style="justify-content:space-between"><b style="font-size:22px">${n+1}位</b>${mayorTag(p,x.i)}${trTag(p)}<b style="font-size:22px">${x.tt}点</b></div>
+     <div class="kv"><span>経済面</span><b>${yen(p.money)}（${econScore(p.money)}点）</b></div><div class="kv"><span>環境面</span><b>${chip(RANKS(envScore(p)))} ${envScore(p)}点</b></div><div class="kv"><span>社会面（市民満足度）</span><b>${chip(RANKS(p.social))} ${p.social}点</b></div><div class="kv"><span>人口</span><b>${man(p.pop)}</b></div>
+     <div class="legend" style="margin-top:6px">${shown.map(q=>`<span><span class="chip" style="background:${q.col}"></span>${q.name}×${own(p,q.id)}</span>`).join('')}</div>
+     ${p.rebuilds?`<p class="small" style="margin:6px 0 0"><b>作りかえ ${p.rebuilds}回</b></p>`:''}<p class="small" style="margin:6px 0 0">${p.hist.map(h=>`${YEARS[h.t]}「${h.ev}」（${h.rank==='light'?'光':h.rank==='dark'?'闇':'ふつう'}）`).join(' ')}</p></div>`}).join('')}</div>
+   <div class="panel" style="margin-top:14px"><h3 style="font-size:21px">考えてみよう</h3><ol><li>1位の市長の発電所の組み合わせの<b>よいところ</b>と<b>悪いところ</b>は？</li><li>同じカードでも、市長によってプラスとマイナスが分かれたのはなぜ？</li><li>運が悪くても困らない市にするには、どんな組み合わせがよい？</li><li>市民満足度や環境を大事にすると、なぜ市のお金も増えたのだろう？</li></ol>
+   <div class="row" style="justify-content:flex-end"><button id="bCopy">結果をコピー</button><button class="go" id="bAgain">もう一度あそぶ</button></div><p class="small" id="copied" style="text-align:right"></p></div>`);
+  const b=$('.wname').getBoundingClientRect();setTimeout(()=>{flashScreen('radial-gradient(circle,#fffbe6,#ffd35a 40%,rgba(255,200,80,0) 75%)',1,1000);SFX.light();spawn(b.left+b.width/2,b.top+b.height/2,180,'spark')},200);
+  const sum=`${G.team}｜`+L.map((x,n)=>`${n+1}位 ${x.p.name}市長（${TR[x.p.trait].name}） ${x.tt}点（経済${yen(x.p.money)}・環境${RANKS(envScore(x.p))}・社会${RANKS(x.p.social)}）`).join(' / ');
+  $('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);$('#copied').textContent='コピーしました'}catch(e){$('#copied').textContent=sum}};
   $('#bAgain').onclick=()=>location.reload();
 }
 
+/* ---- スタート画面のメンバー入力 ---- */
+function drawMembers(n){$('#members').innerHTML=Array.from({length:n},(_,i)=>`<input type="text" class="mname" maxlength="10" placeholder="${i+1}人目の名前" value="">`).join('');
+  document.querySelectorAll('.npick').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))}
+
 $('#hcity').innerHTML=heroCity();heroFx();
 $('#sndBtn').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'音 ON':'音 OFF';e.currentTarget.setAttribute('aria-pressed',soundOn)};
-$('#bStart').onclick=newGame;
-$('#bCode').onclick=()=>{$('#code').value=String(1000+Math.floor(Math.random()*9000))};
+$('#bStart').onclick=newGame;drawMembers(4);document.querySelectorAll('.npick').forEach(b=>b.onclick=()=>drawMembers(+b.dataset.n));
 $('#bHow').onclick=()=>$('#howModal').classList.add('on');
 $('#bHowClose').onclick=()=>$('#howModal').classList.remove('on');
 $('#howModal').onclick=e=>{if(e.target.id==='howModal')e.currentTarget.classList.remove('on')};

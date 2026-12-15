@@ -209,7 +209,7 @@ body.dim::after{content:"";position:fixed;inset:0;z-index:39;pointer-events:none
 </style>
 
 <style>
-.res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .meter>div:first-child{font-size:14px;line-height:1.3;min-height:2.6em;display:grid;place-items:center}.meter{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center}
 .meter .g{font-size:clamp(34px,4.4vw,46px);font-weight:900;line-height:1.1}
@@ -728,8 +728,8 @@ function cityResult(i,ev,rs,before,ex){
   if(r.curt>3)notes.push(['warn','太陽光・風力の電気が余って、捨てることに。']);
   if(!notes.length)notes.push(['good','市のすみずみまで電気をとどけられました。']);
   show(`<h2 style="font-size:28px;margin-bottom:12px">${mayorTag(p,i)}の市 ${trTag(p)}　${YEARS[G.t]}年</h2>
-  <div class="res"><div class="panel">${town({lit:r.served/r.dem,co2:r.intensity,sunF:rs.m.sun,own:ownMap,short:r.short>0})}
-    <h3 style="font-size:18px;margin:10px 0 0">今年の市のお金</h3>
+  <div class="res"><div class="panel">
+    <h3 style="font-size:18px;margin:0">今年の市のお金</h3>
     <div class="kv"><span>電気を売ったお金</span><b>+${yen(r.rev)}</b></div>
     <div class="kv"><span>燃料・維持費など</span><b>−${yen(r.cost)}</b></div>
     ${rs.m.money?`<div class="kv"><span>カードによる出入り</span><b>${sgn(rs.m.money)}億円</b></div>`:''}

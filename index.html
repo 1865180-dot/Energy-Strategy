@@ -399,7 +399,6 @@ const SFX={
  light(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,1.8,{g:.12,at:i*.07}));tone(2093,1.2,{g:.05,at:.4});noiseB(.4,{g:.08,lp:9000})},
  dark(){tone(55,2.2,{type:'sawtooth',g:.2,to:38});tone(82,2,{type:'square',g:.05,to:60});noiseB(1.6,{g:.35,lp:300});tone(220,1.2,{type:'triangle',g:.05,to:110,at:.2})},
  normal(){tone(660,.5,{g:.12});tone(990,.6,{g:.08,at:.08})},
- rev(){noiseB(.25,{g:.3,lp:5000});tone(300,.4,{type:'square',g:.06,to:2400})}
 };
 /* --- 光の粒・闇のけむり --- */
 const FX={ps:[],run:false};
@@ -426,12 +425,11 @@ function flashScreen(col,op,ms=650){const f=$('#flashL');if(!f||RM)return;f.styl
 let busy=false;const GQ=[];
 async function gacha(btn,c,done){
   if(btn.classList.contains('open'))return;if(busy){if(!GQ.some(q=>q[0]===btn))GQ.push([btn,c,done]);return}busy=true;
-  const slot=btn.parentElement,r=c.rank||RANK[c.pic]||'normal',rev=r==='light'&&Math.random()<.3,hint=rev?'dark':r;
+  const slot=btn.parentElement,r=c.rank||RANK[c.pic]||'normal',hint=r;
   const box=()=>{const b=btn.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
   if(!RM){slot.style.setProperty('--aura',AURA[hint]);slot.classList.add('charge');SFX.charge();
     const iv=setInterval(()=>{const [x,y]=box();spawn(x,y,6,'conv',AURA[hint])},90);
     await wait(1350);clearInterval(iv);
-    if(rev){slot.style.setProperty('--aura',AURA.light);SFX.rev();flashScreen('#fff',.9,400);const p=document.createElement('div');p.className='pop';p.textContent='逆転！？';slot.appendChild(p);setTimeout(()=>p.remove(),1100);await wait(650)}
     slot.classList.remove('charge')}
   btn.classList.add('open');slot.classList.add('done','r-'+r);
   const [x,y]=box();

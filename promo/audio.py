@@ -91,11 +91,12 @@ minor = [45, 41, 48, 43]  # A F C G
 major = [48, 43, 45, 41]  # C G A F
 
 groove(0.9, C['s3']['start'], minor)
+groove(C['s3']['pick0'], C['s3']['seeno'] - .3, [45, 45, 41, 41], arp=False, gain=.55)  # ひみつでえらぶ：静かな刻み
 groove(C['s3']['q'], C['s4']['start'], minor, gain=.8)
 groove(C['s4']['start'], C['s5']['start'], [45, 45, 44, 44], arp=False, gain=.8)  # 速報は不穏に
 add(pad([nf(57), nf(60), nf(64)], C['s5']['flick'] - C['s5']['start'] + .3), C['s5']['start'], 1.0)
 groove(C['s5']['back'], C['s6']['start'], major, gain=1.0)
-groove(C['s6']['start'], C['s7']['start'], minor, gain=.85)
+groove(C['s6']['start'], C['s7']['start'], [45, 41, 43, 40], arp=True, gain=.7)
 groove(C['s8']['logo'], C['total'] - .4, major, gain=1.0)
 # 結果発表：低いドローン
 d = C['s7']['ask'] - C['s7']['start']; add(pad([nf(33), nf(40), nf(45)], d), C['s7']['start'], 1.5)
@@ -107,42 +108,50 @@ for i in range(len(s['cuts'])): add(click(), s['start']+i*s['step'], .8); add(wh
 for i in range(7): add(click(), s['start']+7*s['step']+i*.05, .4)
 add(impact(.9), s['title'])
 s = C['s3']; add(whoosh(.5, .5), s['start'])
-add(pad([nf(45), nf(52), nf(57)], s['light'] - s['start']), s['start'], 1.6)
-for i in range(4): add(click(), s['start']+i*.1+.3, .6, (i-1.5)*.3)
-add(riser(s['light']-s['flip']+.1), s['flip']-.1, .8); add(whoosh(.3, .4), s['flip'])
-# 光：明るい和音がふくらむ
-add(impact(.8), s['light']); add(crash(2.0), s['light'], .5)
-add(pad([nf(60), nf(64), nf(67), nf(72), nf(76)], s['dark'] - s['light'] + .2), s['light'], 2.6)
-add(sparkle(1.4), s['light']+.1); add(chime([72, 76, 79, 84], .12), s['light']+.4, .9); add(sparkle(1.0), s['light']+1.2, .7)
-# 闇：雷・雨・低いうなり
+add(pad([nf(45), nf(52), nf(57)], s['seeno'] - s['start']), s['start'], 1.4)
+for i in range(4): add(click(), s['start']+.3+i*.1, .6, (i-1.5)*.3)
+add(chime([69, 72, 76], .12), s['sub'], .6)
+for i in range(4):
+    tp = s['pick0'] + i*s['pickStep']
+    add(whoosh(.25, .25), tp+.05, 1, (-.4, .4, -.4, .4)[i]); add(click(), tp+.4, .8); add(chime([76+i*2]), tp+.45, .6)
+add(sparkle(.7), s['same'], .6)
 def thunder(g=1):
     t = tt(2.5); n = lp(noise(2.5), 12)
     crack = hp(noise(.25), 2) * np.exp(-tt(.25)*18)
-    x = n * np.exp(-t*1.4) * 1.4 + boom(1.0)[:len(t)] if False else n * np.exp(-t*1.4) * 1.4
+    x = n * np.exp(-t*1.4) * 1.4
     x[:len(crack)] += crack * .9; b = boom(1.0); x[:len(b)] += b
     return x * g
-add(thunder(1.0), s['dark']); add(thunder(.8), s['bolt2'], 1, .3)
-rb = s['split'] - s['dark'] + .4; add(lp(noise(rb), 3) * .12 * np.minimum(1, tt(rb)/.3), s['dark'], 1, -.2); add(lp(noise(rb), 3) * .12, s['dark'], 1, .2)
-add(pad([nf(33), nf(36), nf(40)], rb), s['dark'], 2.4); add(chime([48, 47, 43], .2), s['dark']+.6, .8)
-add(whoosh(.5, .6), s['split']); add(impact(1.1), s['q']); add(thunder(.5), s['q']+.05, 1, .5); add(sparkle(.8), s['q'], .8)
+add(riser(.8), s['seeno']-.8); add(slam(1.0), s['seeno']); add(impact(.9), s['seeno'])
+dr = s['flip'] - s['seeno'] - .15; t0 = s['seeno'] + .15; tr = 0
+while tr < dr: add(clap(), t0+tr, .15 + .4*(tr/dr)); tr += .05
+add(impact(1.1), s['flip']+.15); add(crash(2.0), s['flip']+.15, .6)
+add(sparkle(1.2), s['flip']+.2); add(chime([72, 76, 79, 84], .1), s['flip']+.25, .8)
+add(thunder(.6), s['flip']+.5, 1, .4)
+add(whoosh(.5, .4), s['focus']); add(pad([nf(57), nf(60), nf(64), nf(69)], s['split'] - s['focus']), s['focus'], 1.4)
+add(impact(1.0), s['split']); add(thunder(.8), s['split']+.3, 1, .4); add(sparkle(1.0), s['split']+.05, .7, -.4)
+rb = s['end'] - s['split']
+add(pad([nf(60), nf(64), nf(67), nf(72)], rb), s['split'], 1.6); add(pad([nf(33), nf(36), nf(40)], rb), s['split'], 1.8)
+add(lp(noise(rb), 3) * .1, s['split'], 1, .5)
+add(impact(1.1), s['q']); add(thunder(.5), s['q']+.05, 1, .5); add(sparkle(.8), s['q'], .8, -.5)
 add(slam(.9), s['tag'])
 s = C['s4']; add(chime([76, 72, 76, 72, 79], .11), s['start'], 1.2); add(impact(.9), s['start']); add(slam(), s['head']); add(chime([60, 56, 52], .16), s['sub'], .9)
 s = C['s5']
 add(buzz(s['out']-s['flick']), s['flick'], 1.0); add(powerdown(), s['out']); add(boom(1.2), s['out']+.05)
 add(siren(1.6), s['out']+.2)
 tb = s['out']+.9
-while tb < s['back']-.2: add(heartbeat(), tb, .8); add(heartbeat(), tb+.22, .5); tb += .9
+while tb < s['seeno']-.2: add(heartbeat(), tb, .8); add(heartbeat(), tb+.22, .5); tb += .9
 add(pad([nf(36), nf(43)], s['back']-s['out']), s['out'], 2.0)
-for i in range(4): add(whoosh(.4, .35), s['pass0']+i*s['passStep'], 1, (-.5, .5, .5, -.5)[i]); add(chime([72+i*3]), s['pass0']+i*s['passStep']+.25, .6)
-add(riser(.8), s['back']-.8); add(powerup(), s['back']-.3); add(impact(1.2), s['back']); add(crash(), s['back'], .8); add(sparkle(1.0), s['back']+.1)
+add(whoosh(.4, .4), s['lead'])
+for i in range(4):
+    tp = s['pass0']+i*s['passStep']
+    add(whoosh(.4, .35), tp, 1, (-.5, .5, .5, -.5)[i]); add(click(), tp+.55, 1.0); add(chime([72+i*3, 79+i*3], .08), tp+.57, .6)
+add(slam(1.0), s['seeno']); add(impact(.8), s['seeno'])
+for i in range(4): add(chime([67+i*4]), s['reveal']+i*.18, .8); add(click(), s['reveal']+i*.18, .6)
+add(riser(.9), s['back']-.9); add(powerup(), s['back']-.3); add(impact(1.2), s['back']); add(crash(), s['back'], .8); add(sparkle(1.0), s['back']+.1)
 add(fanfare(60), s['hero']); add(sparkle(), s['hero']+.2)
-s = C['s6']; add(impact(.8), s['start']+.05)
-for i in range(4): add(click(), s['bars']+i*.08, .5)
-add(whoosh(.4, .5), s['light'], 1, -.5); add(chime([72, 76, 79], .1), s['light']+.2, .8); add(riser(.9), s['boost1']-.9)
-add(impact(1.0), s['boost1']); add(sparkle(1.0), s['boost1']); add(whoosh(.6, .4), s['boost1']+.3)
-add(whoosh(.4, .5), s['dark'], 1, .5); add(boom(.8), s['dark']+.1); add(chime([52, 51, 47], .14), s['dark']+.2, .8); add(riser(.9), s['boost2']-.9)
-add(thunder(1.0), s['boost2']); add(impact(.9), s['boost2']); add(whoosh(.6, .4), s['boost2']+.3)
-add(slam(.9), s['cap'])
+s = C['s6']; add(whoosh(.4, .4), s['card']); add(boom(.6), s['card']+.3)
+add(slam(.8), s['start']+.05); add(impact(1.0), s['pts']); add(sparkle(1.0), s['pts']+.05); add(chime([72, 76, 79, 84], .09), s['pts']+.1, .8)
+add(slam(.8), s['secret']); add(boom(.8), s['rank']); add(chime([60, 59, 55], .16), s['rank']+.1, .8)
 s = C['s7']; add(impact(.9), s['start']+.05)
 for k in ('r4', 'r3', 'r2'): add(boom(.7), s[k]); add(whoosh(.3, .3), s[k]-.1)
 add(slam(.6), s['ask'])

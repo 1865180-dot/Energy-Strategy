@@ -287,75 +287,137 @@ function lightWorld(ctx, t, A, t0) {
   motes(ctx, t, 5, 70, 'rgba(255,230,140,.9)', true);
   const g = ctx.createLinearGradient(0, H * .55, 0, H); g.addColorStop(0, 'rgba(60,25,0,0)'); g.addColorStop(1, 'rgba(60,25,0,.75)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
-function darkWorld(ctx, t, A, t0, bolts = []) {
+function darkWorld(ctx, t, A, t0, bolts = [], img) {
   const lt = t - t0;
   let lightning = 0; for (const b of bolts) { const d = t - b; if (d >= 0 && d < .3) lightning = Math.max(lightning, 1 - d / .3); }
-  graded(ctx, A.typhoon, 'dark', 1.1 + lt * .02 + Math.sin(t * 9) * .003, lt * 15, t);
+  graded(ctx, img || A.typhoon, 'dark', 1.1 + lt * .02 + Math.sin(t * 9) * .003, lt * 15, t);
   if (lightning) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(190,170,255,${.55 * lightning})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   rain(ctx, t); smoke(ctx, t, 1);
   bolts.forEach((b, i) => bolt(ctx, t, b, W * (.62 + .2 * i), 50 + i));
 }
 
-function s3(ctx, t, A) { // 運命のカード → 光の世界 → 闇の世界 → 光か闇か
+// 伏せカードの表：写真＋カード名＋光/闇
+function eventFront(ctx, w, h, img, title, kind, t) {
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  if (kind === 'light') { g.addColorStop(0, '#fff6c2'); g.addColorStop(1, '#ffb703'); }
+  else if (kind === 'dark') { g.addColorStop(0, '#5a2a8a'); g.addColorStop(1, '#14052b'); }
+  else if (kind === 'split') { g.addColorStop(0, '#ffd35a'); g.addColorStop(.5, '#ffb703'); g.addColorStop(.5001, '#3a1260'); g.addColorStop(1, '#14052b'); }
+  else { g.addColorStop(0, '#d8dde8'); g.addColorStop(1, '#8a93a6'); }
+  rr(ctx, -w / 2, -h / 2, w, h, 24); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 10; ctx.strokeStyle = kind === 'dark' ? '#b46cff' : '#fff'; ctx.stroke();
+  ctx.save(); rr(ctx, -w / 2 + 18, -h / 2 + 18, w - 36, h * .42, 14); ctx.clip();
+  ctx.filter = kind === 'dark' ? 'saturate(.4) brightness(.7)' : 'none';
+  photo(ctx, img, -w / 2 + 18, -h / 2 + 18, w - 36, h * .42); ctx.restore();
+  const lines = title.split('\n');
+  const tc = kind === 'dark' ? '#fff' : kind === 'none' ? '#1b1b3a' : '#2a1600';
+  lines.forEach((ln, i) => txt(ctx, ln, 0, 40 + i * 56 - (lines.length - 1) * 28, 46, kind === 'split' ? { font: 'Maru', fill: '#fff', stroke: '#12002a', sw: 9, shadow: false } : { font: 'Maru', fill: tc, sw: 0, shadow: false }));
+  const lab = { light: '光のカード', dark: '闇のカード', split: '市によってちがう！', none: 'ふつうのカード' }[kind];
+  const lc = { light: '#c1121f', dark: '#d9b3ff', split: '#fff', none: '#333' }[kind];
+  rr(ctx, -w / 2 + 16, h / 2 - 96, w - 32, 74, 37); ctx.fillStyle = kind === 'split' ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.25)'; ctx.fill();
+  txt(ctx, lab, 0, h / 2 - 59, kind === 'split' ? 38 : 44, { fill: lc, stroke: kind === 'dark' || kind === 'split' ? '#12002a' : '#fff', sw: 7, shadow: false });
+}
+function seatChip(ctx, x, y, nm, col, s = 1, a = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha *= a;
+  ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke();
+  txt(ctx, nm[0], 0, 2, 34, { fill: '#fff', stroke: '#111', sw: 6, shadow: false });
+  ctx.restore();
+}
+const SEATS = [['海辺', '#4cc9f0'], ['火山', '#ef476f'], ['工業', '#ffd23f'], ['港', '#3ddc97']];
+
+function s3(ctx, t, A) { // 運命のカード：伏せカード → ひとりずつひみつで → せーの！ → 同じカードでも光か闇か
   const S = C.s3;
-  if (t < S.light) {
+  if (t < S.split) {
     radial(ctx, '#241650', '#04020c');
     motes(ctx, t, 8, 40, 'rgba(160,130,255,.7)', true);
-    txt(ctx, '運命のカード', W / 2, 140, 120, { fill: '#fff', stroke: '#3b1d8f', sw: 20, alpha: eOut(seg(t, S.start, S.start + .3)) });
-    const cw = 330, ch = 470, labels = [['世界', '#3a86ff'], ['天気', '#06d6a0'], ['災害', '#ef476f'], ['市民', '#ff9f1c']];
-    labels.forEach(([lb, col], i) => {
-      const p = eBack(seg(t, S.start + i * .1, S.start + i * .1 + .45));
-      const x = W / 2 + (i - 1.5) * 400, y = 600 + (1 - p) * 700;
-      const sel = i === 1, flip = sel ? eIO(seg(t, S.flip, S.flip + .35)) : 0, lift = sel ? 70 * eOut(seg(t, S.flip - .3, S.flip)) : 0;
-      ctx.save(); if (t > S.flip - .3 && !sel) ctx.globalAlpha = 1 - .6 * seg(t, S.flip - .3, S.flip);
-      ctx.shadowColor = sel && t > S.flip - .3 ? '#ffd56a' : 'rgba(0,0,0,.6)'; ctx.shadowBlur = sel && t > S.flip - .3 ? 70 : 30;
-      drawCard(ctx, x, y, cw, ch, flip, () => cardBack(ctx, cw, ch, lb, col), () => cardFront(ctx, cw, ch, true), (i - 1.5) * .04, lift);
+    txt(ctx, '運命のカード', W / 2, 110, 110, { fill: '#fff', stroke: '#3b1d8f', sw: 20, alpha: eOut(seg(t, S.start, S.start + .3)) * (1 - seg(t, S.focus, S.focus + .3)) });
+    if (t > S.sub && t < S.seeno) {
+      const msg = t < S.pick0 ? '人数分のカードが 伏せて出る' : 'ひとりずつ ひみつで1枚えらぶ';
+      const t0 = t < S.pick0 ? S.sub : S.pick0;
+      txt(ctx, msg, W / 2, 235, 64, { font: 'Maru', fill: '#ffe9a0', stroke: '#1b0b45', sw: 10, alpha: eOut(seg(t, t0, t0 + .25)) * (1 - seg(t, S.seeno - .2, S.seeno)) });
+    }
+    const cw = 300, ch = 430, cy = 590;
+    const backs = [['世界', '#2f80ed'], ['天気', '#e09400'], ['技術', '#2fae6a'], ['災害', '#e8251a']];
+    const fronts = [[A.windy, 'ちょうどいい風', 'light'], [A.led, '省エネ家電が\n広がる', 'none'], [A.strait, 'ホルムズ海峡が\nふたたび封鎖', 'split'], [A.quake, '大きな地震', 'dark']];
+    const picks = [2, 0, 2, 3];
+    const cur = t >= S.pick0 && t < S.pick0 + 4 * S.pickStep ? Math.floor((t - S.pick0) / S.pickStep) : -1;
+    const flipP = eIO(seg(t, S.flip, S.flip + .4));
+    const fz = eIO(seg(t, S.focus, S.focus + .55));
+    backs.forEach(([lb, col], i) => {
+      const p = eBack(seg(t, S.start + .3 + i * .1, S.start + .3 + i * .1 + .45));
+      let x = W / 2 + (i - 1.5) * 380, y = cy + (1 - p) * 800, sc = 1, al = 1;
+      const hov = cur >= 0 && picks[cur] === i ? eOut(seg((t - S.pick0) % S.pickStep, .15, .4)) * (1 - seg((t - S.pick0) % S.pickStep, .6, .75)) : 0;
+      if (i === 2) { x = lerp(x, W / 2, fz); y = lerp(y, 540, fz); sc = 1 + .45 * fz; } else al = 1 - fz;
+      if (i === 1 && t > S.flip + .5) al *= .45;
+      if (al <= 0) return;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.scale(sc, sc);
+      const k = fronts[i][2];
+      ctx.shadowColor = hov ? SEATS[cur][1] : t > S.flip + .2 ? (k === 'dark' ? '#8a3cff' : k === 'none' ? 'rgba(0,0,0,.6)' : '#ffd56a') : 'rgba(0,0,0,.6)';
+      ctx.shadowBlur = hov ? 80 : t > S.flip + .2 && k !== 'none' ? 70 : 30;
+      drawCard(ctx, 0, 0, cw, ch, flipP, () => cardBack(ctx, cw, ch, lb, col), () => eventFront(ctx, cw, ch, fronts[i][0], fronts[i][1], k, t), (i - 1.5) * .03 * (1 - fz), 50 * hov);
       ctx.restore();
+      // えらんだ人のしるし
+      if (fz < 1) picks.forEach((ci, s) => {
+        if (ci !== i) return; const tp = S.pick0 + s * S.pickStep + .45; if (t < tp) return;
+        const n = picks.slice(0, s).filter(c => c === i).length;
+        seatChip(ctx, x - 40 + n * 80 * sc, y + ch / 2 * sc + 55, SEATS[s][0], SEATS[s][1], eBack(seg(t, tp, tp + .25)), 1 - fz);
+      });
     });
-    // 白く飛ぶ
-    if (t > S.light - .3) { ctx.fillStyle = `rgba(255,245,215,${eIn(seg(t, S.light - .3, S.light))})`; ctx.fillRect(0, 0, W, H); }
+    // いま選んでいる人
+    if (cur >= 0) {
+      const lt = (t - S.pick0) % S.pickStep, a = eOut(seg(lt, 0, .15)) * (1 - seg(lt, .62, .75));
+      const [nm, col] = SEATS[cur];
+      ctx.save(); ctx.globalAlpha = a; rr(ctx, W / 2 - 330, 950, 660, 100, 50); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+      txt(ctx, `${nm}の市長の番`, W / 2, 1000, 58, { fill: '#fff', stroke: '#111', sw: 10, alpha: a });
+      // 指
+      const tx = W / 2 + (picks[cur] - 1.5) * 380, f = eIO(seg(lt, .05, .35));
+      const px = lerp(W / 2, tx + 60, f), py = lerp(980, cy + 120, f);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(px, py); ctx.rotate(-.5);
+      rr(ctx, -22, -70, 44, 110, 22); ctx.fillStyle = '#ffe0bd'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#3a2410'; ctx.stroke(); ctx.restore();
+    }
+    if (t > S.same && t < S.seeno) {
+      const q = eBack(seg(t, S.same, S.same + .3));
+      ctx.save(); ctx.translate(W / 2 + .5 * 380 + 120, 330); ctx.rotate(.08); ctx.scale(q, q);
+      rr(ctx, -250, -55, 500, 110, 55); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#ff3d7f'; ctx.stroke();
+      txt(ctx, '同じカードでもOK！', 0, 2, 52, { font: 'Maru', fill: '#ff3d7f', sw: 0, shadow: false }); ctx.restore();
+    }
+    // せーの！
+    if (t > S.seeno - .1 && t < S.flip + .6) {
+      ctx.fillStyle = `rgba(0,0,0,${.45 * seg(t, S.seeno - .1, S.seeno) * (1 - seg(t, S.flip, S.flip + .3))})`; ctx.fillRect(0, 0, W, H);
+      const a = 1 - seg(t, S.flip + .1, S.flip + .5);
+      slam(ctx, t, S.seeno, s => { ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 560); ctx.scale(s, s); ctx.rotate(-.04);
+        txt(ctx, 'せーの！', 0, 0, 280, { fill: '#fff', stroke: '#ff3d7f', sw: 36 }); ctx.restore(); }, 3);
+    }
+    if (t > S.flip + .15 && t < S.focus) { rays(ctx, W / 2 - 1.5 * 380, cy, t, '#ffe9a0', 14, .18 * seg(t, S.flip + .15, S.flip + .4)); smoke(ctx, t, .5 * seg(t, S.flip + .3, S.flip + .7)); }
+    flash(ctx, t, S.flip + .2, .35, '255,245,215', .8);
+    if (t > S.focus + .3) txt(ctx, '海辺の市と 工業の市が えらんだカード…', W / 2, 1010, 54, { font: 'Maru', sw: 10, alpha: seg(t, S.focus + .3, S.focus + .5) });
+    if (t > S.split - .2) { ctx.fillStyle = `rgba(255,255,255,${eIn(seg(t, S.split - .2, S.split))})`; ctx.fillRect(0, 0, W, H); }
     return;
   }
-  if (t < S.dark) { // 光の世界
-    lightWorld(ctx, t, A, S.light);
-    const p = eBack(seg(t, S.light, S.light + .5));
-    ctx.save(); ctx.translate(W / 2, 400); ctx.scale(p * .82, p * .82); ctx.rotate(Math.sin(t * 1.5) * .03);
-    ctx.shadowColor = '#ffe9a0'; ctx.shadowBlur = 90; cardFront(ctx, 330, 470, true); ctx.restore();
-    slam(ctx, t, S.light + .35, s => { ctx.save(); ctx.translate(W / 2, 790); ctx.scale(s, s); glowTxt(ctx, '光のカード', 0, 0, 170, { fill: '#fff3b0', stroke: '#6b2a00', sw: 26, glow: '#ffb703', blur: 40 }); ctx.restore(); });
-    if (t > S.light + 1.0) txt(ctx, 'キミの市に プラス！', W / 2, 960, 80, { fill: '#fff', stroke: '#a34a00', sw: 14, alpha: seg(t, S.light + 1.0, S.light + 1.3) });
-    flash(ctx, t, S.light, .5, '255,245,215', 1);
-    // 終わりで暗転
-    if (t > S.dark - .25) { ctx.fillStyle = `rgba(0,0,0,${seg(t, S.dark - .25, S.dark)})`; ctx.fillRect(0, 0, W, H); }
-    return;
-  }
-  if (t < S.split) { // 闇の世界
-    ctx.save(); shake(ctx, t, S.dark, 26, .5);
-    darkWorld(ctx, t, A, S.dark, [S.dark, S.bolt2]);
-    const p = eOut(seg(t, S.dark + .2, S.dark + .9));
-    ctx.save(); ctx.translate(W / 2, 400 + (1 - p) * 60); ctx.globalAlpha = p; ctx.scale(.82, .82); ctx.rotate(Math.sin(t * 2) * .02);
-    ctx.shadowColor = '#8a3cff'; ctx.shadowBlur = 90; cardFront(ctx, 330, 470, false); ctx.restore();
-    if (t > S.dark + .5) evilTxt(ctx, '闇のカード', W / 2, 790, 170, t, { alpha: seg(t, S.dark + .5, S.dark + .9) });
-    if (t > S.dark + 1.3) txt(ctx, 'キミの市に マイナス…', W / 2, 960, 80, { fill: '#d9c8ff', stroke: '#12002a', sw: 14, alpha: seg(t, S.dark + 1.3, S.dark + 1.6) });
-    ctx.restore();
-    flash(ctx, t, S.dark, .3, '200,180,255', .9);
-    flash(ctx, t, S.bolt2, .25, '220,200,255', .7);
-    return;
-  }
-  // 光か、闇か。（斜めに分かれた画面）
+  // 同じカードでも 光か、闇か。（斜めに分かれた画面）
   const p = eOut(seg(t, S.split, S.split + .5));
   const cut = (y) => W / 2 + (y - H / 2) * -.35 + (1 - p) * W * .6;
   ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(cut(0), 0); ctx.lineTo(cut(H), H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip();
-  lightWorld(ctx, t, A, S.light); ctx.restore();
+  lightWorld(ctx, t, A, S.split); ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.moveTo(cut(0), 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(cut(H), H); ctx.closePath(); ctx.clip();
-  darkWorld(ctx, t, A, S.dark, [S.q + .05]); ctx.restore();
-  // 境目のいなずま
+  darkWorld(ctx, t, A, S.split, [S.split + .3, S.q + .05], A.strait); ctx.restore();
   ctx.save(); ctx.shadowColor = '#fff'; ctx.shadowBlur = 40; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6 + 3 * Math.sin(t * 30);
   ctx.beginPath(); for (let y = 0; y <= H; y += 40) { const x = cut(y) + (hash(Math.floor(t * 20) * 100 + y) - .5) * 18; y ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
-  if (t > S.split + .2) txt(ctx, '同じカードでも', W / 2, 150, 96, { fill: '#fff', stroke: '#000', sw: 18, alpha: seg(t, S.split + .2, S.split + .5) });
-  slam(ctx, t, S.q, s => { ctx.save(); ctx.translate(W / 2, 500); ctx.scale(s, s);
-    glowTxt(ctx, '光か、', -330, 0, 240, { fill: '#fff3b0', stroke: '#6b2a00', sw: 34, glow: '#ffb703', blur: 40 });
-    evilTxt(ctx, '闇か。', 370, 0, 240, t); ctx.restore(); }, 2.6);
-  slam(ctx, t, S.tag, s => { ctx.save(); ctx.translate(W / 2, 880); ctx.scale(s, s);
+  flash(ctx, t, S.split, .4, '255,255,255', 1);
+  if (t > S.split + .2) txt(ctx, '同じカードでも', W / 2, 110, 90, { fill: '#fff', stroke: '#000', sw: 18, alpha: seg(t, S.split + .2, S.split + .5) });
+  const ca = eBack(seg(t, S.split + .4, S.split + .75));
+  if (ca > 0) {
+    for (const [x, nm, col, sub, light] of [[470, '海辺の市', '#4cc9f0', 'プラス！', true], [1450, '工業の市', '#ffd23f', 'マイナス…', false]]) {
+      ctx.save(); ctx.translate(x, 270); ctx.scale(ca, ca);
+      rr(ctx, -200, -50, 400, 100, 50); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+      txt(ctx, nm, 0, 2, 56, { fill: '#fff', stroke: '#111', sw: 10 });
+      if (light) glowTxt(ctx, sub, 0, 135, 92, { fill: '#fff3b0', stroke: '#6b2a00', sw: 16, glow: '#ffb703', blur: 30 }); else evilTxt(ctx, sub, 0, 135, 92, t);
+      ctx.restore();
+    }
+  }
+  slam(ctx, t, S.q, s => { ctx.save(); ctx.translate(W / 2, 620); ctx.scale(s, s);
+    glowTxt(ctx, '光か、', -330, 0, 230, { fill: '#fff3b0', stroke: '#6b2a00', sw: 34, glow: '#ffb703', blur: 40 });
+    evilTxt(ctx, '闇か。', 370, 0, 230, t); ctx.restore(); }, 2.6);
+  slam(ctx, t, S.tag, s => { ctx.save(); ctx.translate(W / 2, 900); ctx.scale(s, s);
     rr(ctx, -720, -85, 1440, 170, 85); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fill();
     txt(ctx, '建てた発電所しだい！', 0, 0, 110, { fill: '#ffd23f', stroke: '#000', sw: 14 }); ctx.restore(); });
   flash(ctx, t, S.q, .25, '255,255,255', .8);
@@ -386,9 +448,8 @@ function s4(ctx, t, A) { // ニュース速報
   exitFade(ctx, t, S.end, .15);
 }
 
-function s5(ctx, t, A) { // 大停電
+function s5(ctx, t, A) { // 大停電：ひとりずつ決めます → 準備できた！ → せーの！
   const S = C.s5;
-  // 明るさ：通常→ちらつき→消灯→復旧
   let power = 1;
   if (t >= S.flick && t < S.out) power = hash(Math.floor(t * 20)) > .45 ? 1 : 0;
   if (t >= S.out) power = 0;
@@ -397,42 +458,56 @@ function s5(ctx, t, A) { // 大停電
   ctx.save(); shake(ctx, t, S.out, 30, .6); shake(ctx, t, S.back, 14, .4);
   city(ctx, t, { lit, power, glow: t > S.back ? 1.6 : 1 });
   if (t < S.flick) txt(ctx, '2033年…', 120, 110, 80, { align: 'left', font: 'Maru', sw: 10, alpha: seg(t, S.start, S.start + .3) });
-  if (t >= S.out && t < S.back) { // 暗転中
-    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H);
+  if (t >= S.out && t < S.back) {
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H);
     const jit = (hash(Math.floor(t * 30)) - .5) * 10;
-    slam(ctx, t, S.out + .15, s => { ctx.save(); ctx.translate(W / 2 + jit, 210); ctx.scale(s, s); txt(ctx, '大停電！！', 0, 0, 220, { fill: '#ff2d2d', stroke: '#fff', sw: 18 }); ctx.restore(); }, 3);
-    if (t > S.share) {
-      const p = eOut(seg(t, S.share, S.share + .3));
-      txt(ctx, '電気を こっそり 出し合え！', W / 2, 395, 84, { fill: '#fff', stroke: '#000', sw: 14, alpha: p });
-      // 4つの席とChromebook
-      const seats = [['海辺', '#4cc9f0', 560, 560], ['火山', '#ef476f', 1360, 560], ['工業', '#ffd23f', 1360, 820], ['港', '#3ddc97', 560, 820]];
-      seats.forEach(([nm, col, x, y], i) => {
-        const a = eBack(seg(t, S.share + i * .08, S.share + i * .08 + .3));
+    slam(ctx, t, S.out + .15, s => { ctx.save(); ctx.translate(W / 2 + jit, 190); ctx.scale(s, s); txt(ctx, '大停電！！', 0, 0, 200, { fill: '#ff2d2d', stroke: '#fff', sw: 18 }); ctx.restore(); }, 3);
+    if (t > S.lead) {
+      const p = eOut(seg(t, S.lead, S.lead + .3));
+      txt(ctx, '出す電気は ひとりずつ決めます', W / 2, 365, 78, { fill: '#fff', stroke: '#000', sw: 14, alpha: p });
+      const pos = [[560, 560], [1360, 560], [1360, 820], [560, 820]];
+      const vals = [25, 40, 20, 20], cols = SEATS.map(s => s[1]);
+      SEATS.forEach(([nm, col], i) => {
+        const [x, y] = pos[i];
+        const a = eBack(seg(t, S.lead + i * .08, S.lead + i * .08 + .3));
         ctx.save(); ctx.translate(x, y); ctx.scale(a, a);
         ctx.beginPath(); ctx.arc(0, 0, 90, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; ctx.stroke();
         txt(ctx, nm, 0, 4, 60, { fill: '#fff', stroke: '#111', sw: 10 });
-        const passed = t > S.pass0 + (i + 1) * S.passStep - .1;
-        if (passed) txt(ctx, '？', i % 3 ? -120 : 120, -70, 80, { fill: '#ffd23f', stroke: '#000', sw: 12 });
+        const dx = (i === 0 || i === 3) ? -175 : 175;
+        const decided = t > S.pass0 + i * S.passStep + .72;
+        if (decided && t < S.reveal + i * .18) txt(ctx, '？', dx, 0, 90, { fill: '#ffd23f', stroke: '#000', sw: 12 });
+        if (t >= S.reveal + i * .18) { const q = eBack(seg(t, S.reveal + i * .18, S.reveal + i * .18 + .25));
+          ctx.save(); ctx.translate(dx, 0); ctx.scale(q, q); txt(ctx, '' + vals[i], 0, 0, 100, { fill: '#fff', stroke: col, sw: 16 }); ctx.restore(); }
         ctx.restore();
       });
-      // ノートPCが回る
-      const pp = clamp((t - S.pass0) / S.passStep, 0, 3.999), idx = Math.floor(pp), f = eIO(pp - idx);
-      const from = seats[idx], to = seats[Math.min(idx + 1, 3)];
-      const done = t > S.pass0 + 4 * S.passStep;
-      const lx = done ? W / 2 : lerp(from[2], to[2], t < S.pass0 ? 0 : f), ly = done ? 690 : lerp(from[3], to[3], t < S.pass0 ? 0 : f);
-      const lx2 = lerp(lx, W / 2, .55), ly2 = lerp(ly, 690, .55);
-      laptop(ctx, lx2, ly2 + 60, .9, from[1]);
-      // メーター
-      const fills = [0, .26, .52, .79, 1.05];
-      const step = clamp(Math.floor((t - S.pass0) / S.passStep) + 1, 0, 4) * (t > S.pass0 ? 1 : 0);
-      const prev = fills[Math.max(step - 1, 0)], cur = fills[step];
-      const m = t > S.pass0 ? lerp(prev, cur, eOut(seg((t - S.pass0) % S.passStep, 0, .4))) : 0;
-      const mx = 360, mw = 1200, my = 975;
-      rr(ctx, mx, my - 32, mw, 64, 32); ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fill();
-      rr(ctx, mx, my - 32, Math.max(64, mw * Math.min(m, 1)), 64, 32); ctx.fillStyle = m >= 1 ? '#3ddc97' : '#ffd23f'; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.fillRect(mx + mw - 4, my - 50, 8, 100);
-      txt(ctx, '足りない電気', mx - 30, my, 52, { align: 'right', font: 'Maru', sw: 8 });
-      txt(ctx, `${Math.round(Math.min(m, 1.05) * 100)}%`, mx + mw + 30, my, 60, { align: 'left', sw: 10, fill: m >= 1 ? '#3ddc97' : '#ffd23f' });
+      // Chromebook が回る（受け取る → 準備できた！ → こっそり入力）
+      if (t > S.pass0 - .3 && t < S.seeno) {
+        const k = clamp(Math.floor((t - S.pass0) / S.passStep), 0, 3), lt = t - S.pass0 - k * S.passStep;
+        const from = k === 0 ? [W / 2, 690] : pos[k - 1].map((v, j) => lerp(v, [W / 2, 690][j], .55));
+        const to = pos[k].map((v, j) => lerp(v, [W / 2, 690][j], .55));
+        const f = t < S.pass0 ? 0 : eIO(seg(lt, 0, .3));
+        const lx = lerp(from[0], to[0], f), ly = lerp(from[1], to[1], f);
+        laptop(ctx, lx, ly + 60, .9, cols[k]);
+        if (t >= S.pass0 && lt > .3 && lt < S.passStep - .05) {
+          const q = eBack(seg(lt, .3, .45)), press = lt > .55 && lt < .68 ? .9 : 1;
+          ctx.save(); ctx.translate(lx, ly - 120); ctx.scale(q * press, q * press);
+          rr(ctx, -190, -44, 380, 88, 44); ctx.fillStyle = lt > .55 ? '#1f9d55' : '#2fae6a'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+          txt(ctx, '準備できた！', 0, 2, 50, { fill: '#fff', stroke: '#0b3d20', sw: 8, shadow: false }); ctx.restore();
+        }
+      }
+      // せーの！
+      if (t > S.seeno) {
+        const a = 1 - seg(t, S.reveal - .1, S.reveal + .15);
+        slam(ctx, t, S.seeno, s => { ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 690); ctx.scale(s, s); ctx.rotate(-.04); txt(ctx, 'せーの！', 0, 0, 170, { fill: '#fff', stroke: '#ff3d7f', sw: 26 }); ctx.restore(); }, 2.6);
+      }
+      // メーター（合計は最後までひみつ）
+      const mx = 360, mw = 1200, my = 990;
+      let m = 0; for (let i = 0; i < 4; i++) m += .2625 * eOut(seg(t, S.reveal + i * .18, S.reveal + i * .18 + .3));
+      rr(ctx, mx, my - 30, mw, 60, 30); ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fill();
+      if (m > 0) { rr(ctx, mx, my - 30, Math.max(60, mw * Math.min(m, 1)), 60, 30); ctx.fillStyle = m >= 1 ? '#3ddc97' : '#ffd23f'; ctx.fill(); }
+      ctx.fillStyle = '#fff'; ctx.fillRect(mx + mw - 4, my - 48, 8, 96);
+      txt(ctx, '足りない電気', mx - 30, my, 50, { align: 'right', font: 'Maru', sw: 8 });
+      txt(ctx, m > 0 ? `${Math.round(m * 100)}%` : '？', mx + mw + 30, my, 58, { align: 'left', sw: 10, fill: m >= 1 ? '#3ddc97' : '#ffd23f' });
     }
   }
   if (t >= S.back) {
@@ -451,66 +526,39 @@ function s5(ctx, t, A) { // 大停電
   exitFade(ctx, t, S.end, .15);
 }
 
-function s6(ctx, t, A) { // 逆転カード：光と闇
+function s6(ctx, t, A) { // ひみつのミッション
   const S = C.s6;
-  ctx.save(); shake(ctx, t, S.boost1, 16, .4); shake(ctx, t, S.boost2, 22, .5);
-  // 背景：左が光、右が闇
-  graded(ctx, A.sunny, 'light', 1.1, 0, t);
-  ctx.save(); ctx.beginPath(); ctx.moveTo(W * .62, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(W * .42, H); ctx.closePath(); ctx.clip();
-  darkWorld(ctx, t, A, S.start, [S.boost2]); ctx.restore();
-  ctx.fillStyle = 'rgba(5,5,20,.66)'; ctx.fillRect(0, 0, W, H);
-  slam(ctx, t, S.start + .05, s => { ctx.save(); ctx.translate(W / 2, 110); ctx.scale(s, s);
-    glowTxt(ctx, '逆転', -180, 0, 150, { fill: '#fff3b0', stroke: '#6b2a00', sw: 24, glow: '#ffb703', blur: 40 });
-    evilTxt(ctx, 'カード', 220, 0, 150, t); ctx.restore(); });
-  const rows = [['海辺の市', '#4cc9f0'], ['火山の市', '#ef476f'], ['工業の市', '#ffd23f'], ['港の市', '#3ddc97']];
-  const b1 = eOut(seg(t, S.boost1, S.boost1 + .5)), b2 = eOut(seg(t, S.boost2, S.boost2 + .5));
-  const scores = [82 - 11 * b2, 74, 69, 51 + 21 * b1 + 12 * b2];
-  const r0 = [0, 1, 2, 3], r1 = [0, 1, 3, 2], r2 = [2, 1, 3, 0];
-  const m1 = eIO(seg(t, S.boost1 + .3, S.boost1 + .9)), m2 = eIO(seg(t, S.boost2 + .3, S.boost2 + .9));
-  for (let k = 0; k < 4; k++) txt(ctx, `${k + 1}位`, 110, 290 + k * 150, 70, { align: 'left', sw: 10, fill: k === 0 ? '#ffd23f' : '#fff' });
-  rows.forEach(([nm, col], i) => {
-    const grow = eOut(seg(t, S.bars + i * .08, S.bars + i * .08 + .5));
-    const rank = lerp(lerp(r0[i], r1[i], m1), r2[i], m2), y = 290 + rank * 150, x0 = 560, bw = 1100 * scores[i] / 100 * grow;
-    ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 25; rr(ctx, x0, y - 50, Math.max(bw, 20), 100, 20); ctx.fillStyle = col; ctx.fill(); ctx.restore();
-    if (i === 3 || i === 0) { // 光/闇が当たった行を光らせる
-      const hit = i === 3 ? Math.max(1 - seg(t, S.boost1, S.boost1 + 1), t > S.boost2 ? 1 - seg(t, S.boost2, S.boost2 + 1) : 0) * (t > S.boost1 ? 1 : 0) : (t > S.boost2 ? 1 - seg(t, S.boost2, S.boost2 + 1) : 0);
-      if (hit > 0) { ctx.save(); ctx.globalAlpha = hit; ctx.lineWidth = 14; ctx.strokeStyle = i === 3 ? '#fff6c2' : '#b46cff'; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 40; rr(ctx, x0, y - 50, Math.max(bw, 20), 100, 20); ctx.stroke(); ctx.restore(); }
-    }
-    txt(ctx, nm, x0 - 30, y, 62, { align: 'right', font: 'Maru', sw: 10 });
-    txt(ctx, `${Math.round(scores[i])}点`, x0 + bw + 20, y, 60, { align: 'left', sw: 10, alpha: grow });
-  });
-  // カード（光→闇）
-  const card = (t0, t1, light) => {
-    if (t < t0 || t > t1 + .4) return;
-    const p = eBack(seg(t, t0, t0 + .35)), out = eIn(seg(t, t1 - .1, t1 + .3));
-    const fromX = light ? -500 : W + 500, tx = W / 2 + (light ? -1 : 1) * out * 700;
-    ctx.save(); ctx.translate(lerp(fromX, W / 2, eOut(seg(t, t0, t0 + .35))) + (tx - W / 2), 560); ctx.scale(p * (1 - out * .6), p * (1 - out * .6)); ctx.rotate(light ? -.05 : .05);
-    rr(ctx, -420, -200, 840, 400, 30);
-    const g = ctx.createLinearGradient(0, -200, 0, 200);
-    if (light) { g.addColorStop(0, '#fff6c2'); g.addColorStop(1, '#ffb703'); } else { g.addColorStop(0, '#4a1a7a'); g.addColorStop(1, '#0c0220'); }
-    ctx.shadowColor = light ? '#ffe08a' : '#8a3cff'; ctx.shadowBlur = 80; ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
-    ctx.lineWidth = 14; ctx.strokeStyle = light ? '#fff' : '#b46cff'; ctx.stroke();
-    if (light) {
-      txt(ctx, '光の逆転カード', 0, -110, 66, { fill: '#7a1f00', stroke: '#fff', sw: 10 });
-      txt(ctx, '全国から応援の寄付', 0, -5, 70, { font: 'Maru', fill: '#222', sw: 0, shadow: false });
-      txt(ctx, 'いちばん下に +300億円', 0, 100, 72, { fill: '#c1121f', stroke: '#fff', sw: 10 });
-    } else {
-      evilTxt(ctx, '闇の逆転カード', 0, -110, 66, t);
-      txt(ctx, 'お金の大移動', 0, -5, 70, { font: 'Maru', fill: '#e6d2ff', sw: 0, shadow: false });
-      txt(ctx, '1位 → いちばん下へ 200億円', 0, 100, 64, { fill: '#ff6b9a', stroke: '#12002a', sw: 10 });
-    }
-    ctx.restore();
-  };
-  card(S.light, S.boost1, true); card(S.dark, S.boost2, false);
-  if (t > S.cap) {
-    const p = eOut(seg(t, S.cap, S.cap + .3));
-    ctx.fillStyle = `rgba(0,0,0,${.75 * p})`; ctx.fillRect(0, 920, W, 160);
-    slam(ctx, t, S.cap, s => { ctx.save(); ctx.translate(W / 2, 1000); ctx.scale(s, s); txt(ctx, '最下位から まさかの逆転！？', 0, 0, 96, { fill: '#ffd23f', stroke: '#000', sw: 14 }); ctx.restore(); });
-  }
+  radial(ctx, '#14234f', '#02030c');
+  motes(ctx, t, 31, 50, 'rgba(120,180,255,.7)', true);
+  const p = eBack(seg(t, S.card, S.card + .45));
+  ctx.save(); ctx.translate(560, 560 + (1 - p) * 700); ctx.rotate(-.06 + Math.sin(t * 1.4) * .015);
+  ctx.shadowColor = '#4cc9f0'; ctx.shadowBlur = 70;
+  const cw = 520, ch = 700; const g = ctx.createLinearGradient(0, -ch / 2, 0, ch / 2); g.addColorStop(0, '#22346e'); g.addColorStop(1, '#0b1233');
+  rr(ctx, -cw / 2, -ch / 2, cw, ch, 30); ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 12; ctx.strokeStyle = '#ffcf4a'; ctx.stroke();
+  txt(ctx, 'ひみつの', 0, -250, 66, { fill: '#ffcf4a', stroke: '#0b1233', sw: 10, shadow: false });
+  txt(ctx, 'ミッション', 0, -170, 80, { fill: '#ffcf4a', stroke: '#0b1233', sw: 12, shadow: false });
+  // 錠前
+  ctx.lineWidth = 18; ctx.strokeStyle = '#cfd8ff'; ctx.beginPath(); ctx.arc(0, -10, 62, Math.PI, 0); ctx.stroke();
+  rr(ctx, -95, -10, 190, 150, 20); ctx.fillStyle = '#cfd8ff'; ctx.fill(); ctx.beginPath(); ctx.arc(0, 50, 20, 0, 7); ctx.fillStyle = '#0b1233'; ctx.fill(); ctx.fillRect(-7, 55, 14, 50);
+  txt(ctx, '？？？', 0, 245, 100, { fill: '#fff', stroke: '#0b1233', sw: 14, shadow: false });
   ctx.restore();
-  flash(ctx, t, S.boost1, .3, '255,240,160', .8);
-  flash(ctx, t, S.boost2, .3, '150,80,255', .7);
-  exitFade(ctx, t, S.end, .15);
+  slam(ctx, t, S.start + .05, s => { ctx.save(); ctx.translate(1330, 230); ctx.scale(s, s); txt(ctx, 'さらに！', 0, 0, 110, { fill: '#fff', stroke: '#ff3d7f', sw: 18 }); ctx.restore(); }, 1.8);
+  slam(ctx, t, S.pts, s => { ctx.save(); ctx.translate(1330, 470); ctx.scale(s, s);
+    txt(ctx, '2040年に達成で', 0, -95, 70, { font: 'Maru', fill: '#fff', stroke: '#0b1233', sw: 12 });
+    glowTxt(ctx, '+10点！', 0, 50, 210, { fill: '#ffe14d', stroke: '#7a3a00', sw: 28, glow: '#ffb703', blur: 40 }); ctx.restore(); });
+  if (t > S.secret) {
+    const q = eBack(seg(t, S.secret, S.secret + .3));
+    ctx.save(); ctx.translate(1330, 760); ctx.scale(q, q); ctx.rotate(-.04);
+    rr(ctx, -420, -60, 840, 120, 60); ctx.fillStyle = '#ff3d7f'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+    txt(ctx, '最後の発表まで ないしょ！', 0, 2, 58, { fill: '#fff', stroke: '#6a0030', sw: 10, shadow: false }); ctx.restore();
+  }
+  if (t > S.rank) {
+    const a = seg(t, S.rank, S.rank + .3);
+    ctx.fillStyle = `rgba(0,0,0,${.55 * a})`; ctx.fillRect(0, 920, W, 160);
+    txt(ctx, '順位も 最後まで ひみつ…！', W / 2, 1000, 72, { fill: '#cfd8ff', stroke: '#000', sw: 12, alpha: a });
+  }
+  flash(ctx, t, S.pts, .25, '255,240,200', .6);
+  exitFade(ctx, t, S.end, .2);
 }
 
 function s7(ctx, t, A) { // 結果発表

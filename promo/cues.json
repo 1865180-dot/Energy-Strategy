@@ -1,12 +1,12 @@
 {
- "total": 55.2,
+ "total": 55.6,
  "s1": {"start": 0, "hit1": 0.35, "hit2": 0.9, "sub": 1.8, "end": 4.2},
  "s2": {"start": 4.2, "step": 0.6, "title": 8.6, "end": 10.2,
    "cuts": [["pv","太陽光","#ff9f1c"],["wind","風力","#3a86ff"],["nuc","原子力","#8338ec"],["coal","石炭火力","#444"],["hydro","水力","#06a77d"],["geo","地熱","#ef476f"],["lng","LNG火力","#118ab2"]]},
- "s3": {"start": 10.2, "flip": 11.2, "light": 11.7, "dark": 14.0, "bolt2": 14.9, "split": 16.3, "q": 16.9, "tag": 17.7, "end": 18.8},
- "s4": {"start": 18.8, "head": 19.4, "sub": 20.3, "end": 22.4},
- "s5": {"start": 22.4, "flick": 23.4, "out": 24.0, "share": 25.1, "pass0": 25.8, "passStep": 0.75, "back": 29.1, "hero": 30.1, "end": 32.8},
- "s6": {"start": 32.8, "bars": 33.1, "light": 33.9, "boost1": 35.0, "dark": 36.0, "boost2": 37.1, "cap": 38.6, "end": 41.4},
- "s7": {"start": 41.4, "r4": 42.2, "r3": 42.9, "r2": 43.6, "ask": 44.4, "win": 46.6, "you": 47.5, "end": 49.8},
- "s8": {"start": 49.8, "logo": 50.2, "chips": 51.1, "cta": 51.9, "end": 55.2}
+ "s3": {"start": 10.2, "sub": 11.0, "pick0": 12.0, "pickStep": 0.75, "same": 13.6, "seeno": 15.2, "flip": 15.8, "focus": 16.7, "split": 17.4, "q": 18.9, "tag": 19.8, "end": 21.4},
+ "s4": {"start": 21.4, "head": 22.0, "sub": 22.9, "end": 25.0},
+ "s5": {"start": 25.0, "flick": 26.0, "out": 26.6, "lead": 27.5, "pass0": 28.3, "passStep": 0.88, "seeno": 31.9, "reveal": 32.4, "back": 33.9, "hero": 34.8, "end": 37.4},
+ "s6": {"start": 37.4, "card": 37.6, "pts": 38.5, "secret": 39.3, "rank": 40.3, "end": 41.8},
+ "s7": {"start": 41.8, "r4": 42.6, "r3": 43.3, "r2": 44.0, "ask": 44.8, "win": 47.0, "you": 47.9, "end": 50.2},
+ "s8": {"start": 50.2, "logo": 50.6, "chips": 51.5, "cta": 52.3, "end": 55.6}
 }

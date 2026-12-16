@@ -6,7 +6,7 @@ for(const [d,p,a] of [['dela-gothic-one','400-normal.woff2','Dela'],['m-plus-rou
 const {draw,W,H,C}=require('./scene.js');
 const IMG='/mnt/project-files/energy-strategy/img/';
 (async()=>{
- const A={}; for(const k of ['pv','wind','nuc','coal','hydro','geo','lng','oil','sunny','typhoon']) A[k]=await loadImage(IMG+k+'.jpg');
+ const A={}; for(const k of ['pv','wind','nuc','coal','hydro','geo','lng','oil','sunny','typhoon','strait','windy','led','quake']) A[k]=await loadImage(IMG+k+'.jpg');
  const cv=createCanvas(W,H), ctx=cv.getContext('2d');
  A.small=createCanvas(480,270); A.grain=[];
  for(let k=0;k<4;k++){const g=createCanvas(640,360),gx=g.getContext('2d'),id=gx.createImageData(640,360);for(let i=0;i<id.data.length;i+=4){const v=128+(Math.random()-.5)*160;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}gx.putImageData(id,0,0);A.grain.push(g);}
